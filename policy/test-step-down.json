@@ -4,9 +4,9 @@
   "prices_checked": "2026-12-12, OpenRouter /api/v1/models listing (US$ per 1M tokens). Actual spend is $0 (free tiers); these are reference prices.",
   "models": {
     "cheap": {
-      "provider": "openrouter",
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "reference_listing": "nvidia/nemotron-3-ultra-550b-a55b (paid listing)",
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "reference_listing": "nvidia/nemotron-3-ultra-550b-a55b on OpenRouter (paid listing, 0.30/1.20, cache read 0.06); served free via NVIDIA build.nvidia.com",
       "tier": 1,
       "effort": "low",
       "price_input": 0.3,

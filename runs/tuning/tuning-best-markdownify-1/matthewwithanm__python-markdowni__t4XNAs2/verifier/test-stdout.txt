@@ -1,0 +1,113 @@
+Updated 1 path from 5224564
+============================= test session starts ==============================
+collecting ... collected 50 items
+
+tests/test_conversions.py::test_a PASSED                                 [  2%]
+tests/test_conversions.py::test_a_spaces PASSED                          [  4%]
+tests/test_conversions.py::test_a_with_title PASSED                      [  6%]
+tests/test_conversions.py::test_a_shortcut PASSED                        [  8%]
+tests/test_conversions.py::test_a_no_autolinks PASSED                    [ 10%]
+tests/test_conversions.py::test_a_in_code PASSED                         [ 12%]
+tests/test_conversions.py::test_b PASSED                                 [ 14%]
+tests/test_conversions.py::test_b_spaces PASSED                          [ 16%]
+tests/test_conversions.py::test_blockquote PASSED                        [ 18%]
+tests/test_conversions.py::test_blockquote_with_nested_paragraph PASSED  [ 20%]
+tests/test_conversions.py::test_blockquote_with_paragraph PASSED         [ 22%]
+tests/test_conversions.py::test_blockquote_nested PASSED                 [ 24%]
+tests/test_conversions.py::test_br PASSED                                [ 26%]
+tests/test_conversions.py::test_code FAILED                              [ 28%]
+tests/test_conversions.py::test_dl PASSED                                [ 30%]
+tests/test_conversions.py::test_del PASSED                               [ 32%]
+tests/test_conversions.py::test_div_section_article PASSED               [ 34%]
+tests/test_conversions.py::test_em PASSED                                [ 36%]
+tests/test_conversions.py::test_figcaption PASSED                        [ 38%]
+tests/test_conversions.py::test_header_with_space PASSED                 [ 40%]
+tests/test_conversions.py::test_h1 PASSED                                [ 42%]
+tests/test_conversions.py::test_h2 PASSED                                [ 44%]
+tests/test_conversions.py::test_hn PASSED                                [ 46%]
+tests/test_conversions.py::test_hn_chained PASSED                        [ 48%]
+tests/test_conversions.py::test_hn_nested_tag_heading_style PASSED       [ 50%]
+tests/test_conversions.py::test_hn_nested_simple_tag PASSED              [ 52%]
+tests/test_conversions.py::test_hn_nested_img PASSED                     [ 54%]
+tests/test_conversions.py::test_hn_atx_headings PASSED                   [ 56%]
+tests/test_conversions.py::test_hn_atx_closed_headings PASSED            [ 58%]
+tests/test_conversions.py::test_hn_newlines PASSED                       [ 60%]
+tests/test_conversions.py::test_head PASSED                              [ 62%]
+tests/test_conversions.py::test_hr PASSED                                [ 64%]
+tests/test_conversions.py::test_i PASSED                                 [ 66%]
+tests/test_conversions.py::test_img PASSED                               [ 68%]
+tests/test_conversions.py::test_video PASSED                             [ 70%]
+tests/test_conversions.py::test_kbd PASSED                               [ 72%]
+tests/test_conversions.py::test_p PASSED                                 [ 74%]
+tests/test_conversions.py::test_pre PASSED                               [ 76%]
+tests/test_conversions.py::test_q PASSED                                 [ 78%]
+tests/test_conversions.py::test_script PASSED                            [ 80%]
+tests/test_conversions.py::test_style PASSED                             [ 82%]
+tests/test_conversions.py::test_s PASSED                                 [ 84%]
+tests/test_conversions.py::test_samp PASSED                              [ 86%]
+tests/test_conversions.py::test_strong PASSED                            [ 88%]
+tests/test_conversions.py::test_strong_em_symbol PASSED                  [ 90%]
+tests/test_conversions.py::test_sub PASSED                               [ 92%]
+tests/test_conversions.py::test_sup PASSED                               [ 94%]
+tests/test_conversions.py::test_lang PASSED                              [ 96%]
+tests/test_conversions.py::test_lang_callback PASSED                     [ 98%]
+tests/test_conversions.py::test_spaces PASSED                            [100%]
+
+=================================== FAILURES ===================================
+/testbed/tests/test_conversions.py:104: AssertionError: assert 'foo```bar```baz' == 'foo`` `bar` ``baz'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_conversions.py::test_a
+PASSED tests/test_conversions.py::test_a_spaces
+PASSED tests/test_conversions.py::test_a_with_title
+PASSED tests/test_conversions.py::test_a_shortcut
+PASSED tests/test_conversions.py::test_a_no_autolinks
+PASSED tests/test_conversions.py::test_a_in_code
+PASSED tests/test_conversions.py::test_b
+PASSED tests/test_conversions.py::test_b_spaces
+PASSED tests/test_conversions.py::test_blockquote
+PASSED tests/test_conversions.py::test_blockquote_with_nested_paragraph
+PASSED tests/test_conversions.py::test_blockquote_with_paragraph
+PASSED tests/test_conversions.py::test_blockquote_nested
+PASSED tests/test_conversions.py::test_br
+PASSED tests/test_conversions.py::test_dl
+PASSED tests/test_conversions.py::test_del
+PASSED tests/test_conversions.py::test_div_section_article
+PASSED tests/test_conversions.py::test_em
+PASSED tests/test_conversions.py::test_figcaption
+PASSED tests/test_conversions.py::test_header_with_space
+PASSED tests/test_conversions.py::test_h1
+PASSED tests/test_conversions.py::test_h2
+PASSED tests/test_conversions.py::test_hn
+PASSED tests/test_conversions.py::test_hn_chained
+PASSED tests/test_conversions.py::test_hn_nested_tag_heading_style
+PASSED tests/test_conversions.py::test_hn_nested_simple_tag
+PASSED tests/test_conversions.py::test_hn_nested_img
+PASSED tests/test_conversions.py::test_hn_atx_headings
+PASSED tests/test_conversions.py::test_hn_atx_closed_headings
+PASSED tests/test_conversions.py::test_hn_newlines
+PASSED tests/test_conversions.py::test_head
+PASSED tests/test_conversions.py::test_hr
+PASSED tests/test_conversions.py::test_i
+PASSED tests/test_conversions.py::test_img
+PASSED tests/test_conversions.py::test_video
+PASSED tests/test_conversions.py::test_kbd
+PASSED tests/test_conversions.py::test_p
+PASSED tests/test_conversions.py::test_pre
+PASSED tests/test_conversions.py::test_q
+PASSED tests/test_conversions.py::test_script
+PASSED tests/test_conversions.py::test_style
+PASSED tests/test_conversions.py::test_s
+PASSED tests/test_conversions.py::test_samp
+PASSED tests/test_conversions.py::test_strong
+PASSED tests/test_conversions.py::test_strong_em_symbol
+PASSED tests/test_conversions.py::test_sub
+PASSED tests/test_conversions.py::test_sup
+PASSED tests/test_conversions.py::test_lang
+PASSED tests/test_conversions.py::test_lang_callback
+PASSED tests/test_conversions.py::test_spaces
+FAILED tests/test_conversions.py::test_code - AssertionError: assert 'foo```b...
+========================= 1 failed, 49 passed in 0.26s =========================
+Updated 1 path from 5224564
+SWE-rebench results:
+FAILED

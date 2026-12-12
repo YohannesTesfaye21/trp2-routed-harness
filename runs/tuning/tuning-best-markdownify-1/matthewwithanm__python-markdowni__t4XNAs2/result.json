@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "b5ca04da-a277-4b1f-bd2a-83c45be0f00a",
+    "task_name": "swe-rebench/matthewwithanm__python-markdownify-230",
+    "trial_name": "matthewwithanm__python-markdowni__t4XNAs2",
+    "trial_uri": "file:///Users/m2pro/Desktop/JO_PRO/10x-academy/Week1/trp2-routed-harness/jobs/tuning-best-markdownify-1/matthewwithanm__python-markdowni__t4XNAs2",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "matthewwithanm__python-markdownify-230",
+        "ref": "latest"
+    },
+    "source": null,
+    "task_checksum": "5822faddadd9266d242db2d4c4013c0f628351b8ce75427c37765a93706513d8",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/matthewwithanm__python-markdownify-230",
+            "ref": "latest",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "matthewwithanm__python-markdowni__t4XNAs2",
+        "trials_dir": "jobs/tuning-best-markdownify-1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "google/gemini-4-hydrogen",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.10.0",
+                "max_turns": 20
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4b5c7eb8-ea13-41da-9ece-9c4b3e3404f6",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi-copper-route",
+        "version": "1.10.0",
+        "model_info": {
+            "name": "google/gemini-4-hydrogen",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 247164,
+        "n_cache_tokens": 186336,
+        "n_output_tokens": 3245,
+        "cost_usd": 0.0215766,
+        "model_usage": {
+            "google/gemini-4-hydrogen": {
+                "n_input_tokens": 14757,
+                "n_cache_tokens": 2208,
+                "n_output_tokens": 345,
+                "cost_usd": 0.0215766
+            },
+            "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+                "n_input_tokens": 232407,
+                "n_cache_tokens": 184128,
+                "n_output_tokens": 2900,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T02:18:57.633288Z",
+    "finished_at": "2026-12-12T02:25:39.156570Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T02:18:57.690085Z",
+        "finished_at": "2026-12-12T02:22:35.931252Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T02:22:35.937391Z",
+        "finished_at": "2026-12-12T02:23:39.613180Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T02:23:39.635649Z",
+        "finished_at": "2026-12-12T02:25:33.894635Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T02:25:34.404062Z",
+        "finished_at": "2026-12-12T02:25:36.359072Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
