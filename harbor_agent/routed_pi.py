@@ -41,3 +41,16 @@ class RoutedPi(Pi):
         await environment.upload_dir(REPO / "extension", f"{REMOTE}/extension")
         await environment.upload_dir(REPO / "policy", f"{REMOTE}/policy")
         await super().run(instruction, environment, context)
+
+
+class PinnedPi(Pi):
+    """Configs A and B: Harbor's plain Pi adapter, NO plugin. Only passes the provider keys in memory
+    (same key handling as RoutedPi, so no key is written into Harbor's job config files)."""
+
+    @staticmethod
+    def name() -> str:
+        return "pi-pinned"
+
+    async def exec_as_agent(self, environment, command, env=None, cwd=None, timeout_sec=None):
+        keys = {k: os.environ[k] for k in KEYS if os.environ.get(k)}
+        return await super().exec_as_agent(environment, command, env={**keys, **(env or {})}, cwd=cwd, timeout_sec=timeout_sec)

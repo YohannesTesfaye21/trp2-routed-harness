@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.2.0",
+  "policy_version": "1.3.0",
   "about": "This file DECIDES. The engines only SUGGEST. Change values here, not in code. See POLICY.md for a plain-language reading.",
   "prices_checked": "2026-12-12, OpenRouter /api/v1/models listing (US$ per 1M tokens). Actual spend is $0 (free tiers); these are reference prices.",
   "models": {
@@ -48,7 +48,7 @@
     "turns_without_progress": 4
   },
   "step_down": {
-    "calm_turns_required": 3,
+    "calm_turns_required": 5,
     "only_if_switch_premium_below_savings": true,
     "savings_horizon_turns": 3,
     "blocked_after_touching_floor_paths": true
