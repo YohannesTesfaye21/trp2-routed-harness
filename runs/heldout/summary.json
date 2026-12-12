@@ -1,0 +1,3573 @@
+{
+ "A": [
+  {
+   "task": "nesquena__hermes-webui-330_interface",
+   "config": "A",
+   "ran": true,
+   "reward": 1.0,
+   "passed": true,
+   "exception": null,
+   "wall_s": 741.1,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1936,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 131,
+     "ms": 14573,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 3527,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 198,
+     "ms": 21794,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 17141,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 21948,
+     "cacheRead": 3456,
+     "cacheWrite": 0,
+     "output": 465,
+     "ms": 19678,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16080,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1503,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16557,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 10561,
+     "cacheRead": 25344,
+     "cacheWrite": 0,
+     "output": 188,
+     "ms": 119937,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1041,
+     "cacheRead": 35840,
+     "cacheWrite": 0,
+     "output": 334,
+     "ms": 20118,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16480,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15819,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 3429,
+     "cacheRead": 36864,
+     "cacheWrite": 0,
+     "output": 607,
+     "ms": 64702,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 14001,
+     "cacheRead": 40192,
+     "cacheWrite": 0,
+     "output": 276,
+     "ms": 49513,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 855,
+     "cacheRead": 54144,
+     "cacheWrite": 0,
+     "output": 246,
+     "ms": 39262,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16559,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 579,
+     "cacheRead": 54912,
+     "cacheWrite": 0,
+     "output": 376,
+     "ms": 20540,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1290,
+     "cacheRead": 55424,
+     "cacheWrite": 0,
+     "output": 200,
+     "ms": 15251,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1981,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 537,
+     "cacheRead": 56704,
+     "cacheWrite": 0,
+     "output": 295,
+     "ms": 31449,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4358,
+     "cacheRead": 57344,
+     "cacheWrite": 0,
+     "output": 2432,
+     "ms": 74620,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2547,
+     "cacheRead": 61696,
+     "cacheWrite": 0,
+     "output": 134,
+     "ms": 28968,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16569,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 983,
+     "cacheRead": 64128,
+     "cacheWrite": 0,
+     "output": 267,
+     "ms": 11030,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1126,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 401,
+     "cacheRead": 65024,
+     "cacheWrite": 0,
+     "output": 285,
+     "ms": 25986,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 5,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.10999296,
+    "uncached": 0.017202229000000003,
+    "output": 0.05211539999999999
+   },
+   "tok": {
+    "input": 67993,
+    "cacheRead": 611072,
+    "cacheWrite": 0,
+    "output": 6434
+   },
+   "errors": 10,
+   "n_calls": 26,
+   "mix": {
+    "strong": 26,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/A/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__yKkTxgp",
+   "receipt": null
+  },
+  {
+   "task": "pyinfra-dev__pyinfra-1679_interface",
+   "config": "A",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 549.9,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2083,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 87,
+     "ms": 53403,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2250,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 73,
+     "ms": 18353,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15748,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4916,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 100,
+     "ms": 17096,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15773,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15344,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 5058,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 86,
+     "ms": 61498,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 5436,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 86,
+     "ms": 21301,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1524,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 8730,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 251,
+     "ms": 22700,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 568,
+     "cacheRead": 8704,
+     "cacheWrite": 0,
+     "output": 300,
+     "ms": 17304,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1383,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15659,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 424,
+     "cacheRead": 9216,
+     "cacheWrite": 0,
+     "output": 95,
+     "ms": 8756,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1343,
+     "cacheRead": 9600,
+     "cacheWrite": 0,
+     "output": 120,
+     "ms": 50032,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16223,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 907,
+     "cacheRead": 10880,
+     "cacheWrite": 0,
+     "output": 410,
+     "ms": 33373,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 508,
+     "cacheRead": 11776,
+     "cacheWrite": 0,
+     "output": 996,
+     "ms": 31806,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1173,
+     "cacheRead": 12160,
+     "cacheWrite": 0,
+     "output": 257,
+     "ms": 27312,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16045,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15632,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16078,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16832,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.01122048,
+    "uncached": 0.008449188,
+    "output": 0.023174099999999996
+   },
+   "tok": {
+    "input": 33396,
+    "cacheRead": 62336,
+    "cacheWrite": 0,
+    "output": 2861
+   },
+   "errors": 11,
+   "n_calls": 23,
+   "mix": {
+    "strong": 23,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/A/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__daoVnNX",
+   "receipt": null
+  },
+  {
+   "task": "copier-org__copier-2646",
+   "config": "A",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 128.9,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1549,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 150,
+     "ms": 32380,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2620,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 263,
+     "ms": 15634,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15891,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15330,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15859,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15789,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0,
+    "uncached": 0.001054757,
+    "output": 0.0033453
+   },
+   "tok": {
+    "input": 4169,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 413
+   },
+   "errors": 4,
+   "n_calls": 6,
+   "mix": {
+    "strong": 6,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/A/copier-org__copier-2646/copier-org__copier-2646__rzQ4yy6",
+   "receipt": null
+  },
+  {
+   "task": "olofk__fusesoc-776_interface",
+   "config": "A",
+   "ran": true,
+   "reward": 1.0,
+   "passed": true,
+   "exception": null,
+   "wall_s": 524.9,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1724,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 154,
+     "ms": 11012,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2689,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 242,
+     "ms": 59051,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 9145,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 329,
+     "ms": 33408,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 20023,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 555,
+     "ms": 20617,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 3011,
+     "cacheRead": 19968,
+     "cacheWrite": 0,
+     "output": 284,
+     "ms": 26863,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 439,
+     "cacheRead": 22912,
+     "cacheWrite": 0,
+     "output": 933,
+     "ms": 46987,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16130,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15526,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1033,
+     "cacheRead": 23296,
+     "cacheWrite": 0,
+     "output": 348,
+     "ms": 19734,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 179,
+     "cacheRead": 24576,
+     "cacheWrite": 0,
+     "output": 128,
+     "ms": 13332,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15806,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15626,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1679,
+     "cacheRead": 24704,
+     "cacheWrite": 0,
+     "output": 307,
+     "ms": 38039,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 847,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15764,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 914,
+     "cacheRead": 26368,
+     "cacheWrite": 0,
+     "output": 374,
+     "ms": 12208,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 571,
+     "cacheRead": 27264,
+     "cacheWrite": 0,
+     "output": 149,
+     "ms": 13616,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16992,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 676,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 757,
+     "cacheRead": 27776,
+     "cacheWrite": 0,
+     "output": 260,
+     "ms": 12205,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 852,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 312,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 836,
+     "cacheRead": 28416,
+     "cacheWrite": 0,
+     "output": 82,
+     "ms": 21590,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 669,
+     "cacheRead": 29184,
+     "cacheWrite": 0,
+     "output": 689,
+     "ms": 33543,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 755,
+     "cacheRead": 29824,
+     "cacheWrite": 0,
+     "output": 61,
+     "ms": 27459,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.051171839999999996,
+    "uncached": 0.011239271999999996,
+    "output": 0.0396495
+   },
+   "tok": {
+    "input": 44424,
+    "cacheRead": 284288,
+    "cacheWrite": 0,
+    "output": 4895
+   },
+   "errors": 10,
+   "n_calls": 26,
+   "mix": {
+    "strong": 26,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/A/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__7ogKfsg",
+   "receipt": null
+  },
+  {
+   "task": "sigma67__ytmusicapi-909_interface",
+   "config": "A",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 192.8,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15822,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1902,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 154,
+     "ms": 21910,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2793,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 227,
+     "ms": 25904,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 6044,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 233,
+     "ms": 22666,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 16887,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 447,
+     "ms": 37959,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 18296,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1011,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 11902,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 17055,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0,
+    "uncached": 0.006989378000000001,
+    "output": 0.008594099999999999
+   },
+   "tok": {
+    "input": 27626,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 1061
+   },
+   "errors": 5,
+   "n_calls": 9,
+   "mix": {
+    "strong": 9,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/A/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__bWwLjez",
+   "receipt": null
+  }
+ ],
+ "B": [
+  {
+   "task": "nesquena__hermes-webui-330_interface",
+   "config": "B",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 197.6,
+   "calls": [
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2278,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 154,
+     "ms": 2327,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 462,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 102,
+     "ms": 1143,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 18267,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 108,
+     "ms": 2488,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 4258,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 150,
+     "ms": 2100,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 14461,
+     "cacheRead": 21120,
+     "cacheWrite": 0,
+     "output": 831,
+     "ms": 6987,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 531,
+     "cacheRead": 35904,
+     "cacheWrite": 0,
+     "output": 45,
+     "ms": 1630,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 4067,
+     "cacheRead": 35904,
+     "cacheWrite": 0,
+     "output": 2770,
+     "ms": 22091,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 530,
+     "cacheRead": 42240,
+     "cacheWrite": 0,
+     "output": 77,
+     "ms": 1718,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 641,
+     "cacheRead": 42240,
+     "cacheWrite": 0,
+     "output": 46,
+     "ms": 2432,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1611,
+     "cacheRead": 42240,
+     "cacheWrite": 0,
+     "output": 61,
+     "ms": 1760,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1698,
+     "cacheRead": 42240,
+     "cacheWrite": 0,
+     "output": 9633,
+     "ms": 66339,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2423,
+     "cacheRead": 52800,
+     "cacheWrite": 0,
+     "output": 3546,
+     "ms": 23206,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2201,
+     "cacheRead": 57024,
+     "cacheWrite": 0,
+     "output": 81,
+     "ms": 3169,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 665,
+     "cacheRead": 59136,
+     "cacheWrite": 0,
+     "output": 69,
+     "ms": 3241,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1478,
+     "cacheRead": 59136,
+     "cacheWrite": 0,
+     "output": 56,
+     "ms": 3205,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1566,
+     "cacheRead": 59136,
+     "cacheWrite": 0,
+     "output": 67,
+     "ms": 2075,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2226,
+     "cacheRead": 59136,
+     "cacheWrite": 0,
+     "output": 1119,
+     "ms": 8439,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1174,
+     "cacheRead": 61248,
+     "cacheWrite": 0,
+     "output": 79,
+     "ms": 2307,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1546,
+     "cacheRead": 61248,
+     "cacheWrite": 0,
+     "output": 1020,
+     "ms": 7700,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 474,
+     "cacheRead": 63360,
+     "cacheWrite": 0,
+     "output": 77,
+     "ms": 2284,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1039,
+     "cacheRead": 63360,
+     "cacheWrite": 0,
+     "output": 68,
+     "ms": 1887,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1218,
+     "cacheRead": 63360,
+     "cacheWrite": 0,
+     "output": 188,
+     "ms": 3504,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1489,
+     "cacheRead": 63360,
+     "cacheWrite": 0,
+     "output": 104,
+     "ms": 5261,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 3245,
+     "cacheRead": 63360,
+     "cacheWrite": 0,
+     "output": 976,
+     "ms": 6774,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2348,
+     "cacheRead": 65472,
+     "cacheWrite": 0,
+     "output": 52,
+     "ms": 2804,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.011320319999999998,
+    "uncached": 0.003594800000000001,
+    "output": 0.0034366400000000004
+   },
+   "tok": {
+    "input": 71896,
+    "cacheRead": 1132032,
+    "cacheWrite": 0,
+    "output": 21479
+   },
+   "errors": 0,
+   "n_calls": 26,
+   "mix": {
+    "strong": 0,
+    "cheap": 26
+   },
+   "trial": "runs/heldout/B/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__vTuooui",
+   "receipt": null
+  },
+  {
+   "task": "pyinfra-dev__pyinfra-1679_interface",
+   "config": "B",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 84.7,
+   "calls": [
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2467,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 258,
+     "ms": 3116,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 682,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 63,
+     "ms": 1292,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 5595,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 398,
+     "ms": 3866,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 11559,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 341,
+     "ms": 2831,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1359,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 64,
+     "ms": 1388,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1479,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 78,
+     "ms": 1523,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2295,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 640,
+     "ms": 5857,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 915,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 865,
+     "ms": 6472,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2028,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 88,
+     "ms": 4072,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 126,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 209,
+     "ms": 3106,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 376,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 119,
+     "ms": 2473,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 650,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 216,
+     "ms": 2454,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1345,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 197,
+     "ms": 2293,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1578,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 77,
+     "ms": 2406,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1784,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 319,
+     "ms": 3660,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2144,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 180,
+     "ms": 2734,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 253,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 132,
+     "ms": 1733,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 520,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 184,
+     "ms": 2064,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 745,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 84,
+     "ms": 1438,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1036,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 95,
+     "ms": 1612,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1252,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 92,
+     "ms": 2193,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1502,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 82,
+     "ms": 1684,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1705,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 92,
+     "ms": 1613,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1903,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 103,
+     "ms": 2135,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2035,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 47,
+     "ms": 1272,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": null,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0031468800000000008,
+    "uncached": 0.0023666499999999997,
+    "output": 0.0008036800000000002
+   },
+   "tok": {
+    "input": 47333,
+    "cacheRead": 314688,
+    "cacheWrite": 0,
+    "output": 5023
+   },
+   "errors": 0,
+   "n_calls": 26,
+   "mix": {
+    "strong": 0,
+    "cheap": 26
+   },
+   "trial": "runs/heldout/B/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__7X8Y3ZS",
+   "receipt": null
+  },
+  {
+   "task": "copier-org__copier-2646",
+   "config": "B",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 91.0,
+   "calls": [
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1879,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 153,
+     "ms": 2555,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2317,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 70,
+     "ms": 1203,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 677,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 50,
+     "ms": 1011,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 4985,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 141,
+     "ms": 2089,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 948,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 51,
+     "ms": 1732,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1206,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 81,
+     "ms": 1188,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1963,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 83,
+     "ms": 2428,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2109,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 82,
+     "ms": 1312,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 604,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 77,
+     "ms": 1225,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1053,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 78,
+     "ms": 1209,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1253,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 76,
+     "ms": 1156,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1518,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 74,
+     "ms": 1247,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2495,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 152,
+     "ms": 2290,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 591,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 75,
+     "ms": 1601,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1089,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 244,
+     "ms": 2165,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1363,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 151,
+     "ms": 1666,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1697,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 299,
+     "ms": 6848,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2124,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 85,
+     "ms": 1383,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 469,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 539,
+     "ms": 5061,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1153,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 73,
+     "ms": 2224,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1276,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 50,
+     "ms": 1367,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1791,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 379,
+     "ms": 3357,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 551,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 115,
+     "ms": 1818,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 869,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 677,
+     "ms": 6877,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1664,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 56,
+     "ms": 2173,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0017318400000000003,
+    "uncached": 0.0018822,
+    "output": 0.00062576
+   },
+   "tok": {
+    "input": 37644,
+    "cacheRead": 173184,
+    "cacheWrite": 0,
+    "output": 3911
+   },
+   "errors": 0,
+   "n_calls": 26,
+   "mix": {
+    "strong": 0,
+    "cheap": 26
+   },
+   "trial": "runs/heldout/B/copier-org__copier-2646/copier-org__copier-2646__PpnzppK",
+   "receipt": null
+  },
+  {
+   "task": "olofk__fusesoc-776_interface",
+   "config": "B",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 50.8,
+   "calls": [
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2045,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 248,
+     "ms": 2432,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 207,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 68,
+     "ms": 1112,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 327,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 65,
+     "ms": 951,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 419,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 69,
+     "ms": 1050,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 646,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 69,
+     "ms": 1058,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1095,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 85,
+     "ms": 3098,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1882,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 128,
+     "ms": 1587,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2043,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 72,
+     "ms": 1376,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 540,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 181,
+     "ms": 1736,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1755,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 290,
+     "ms": 2301,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2071,
+     "cacheRead": 4224,
+     "cacheWrite": 0,
+     "output": 80,
+     "ms": 1251,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 185,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 757,
+     "ms": 4883,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1211,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 74,
+     "ms": 1264,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1309,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 93,
+     "ms": 1406,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1668,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 331,
+     "ms": 3286,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2169,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 149,
+     "ms": 2302,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 242,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 111,
+     "ms": 1358,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1028,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 217,
+     "ms": 2104,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1281,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 142,
+     "ms": 1877,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1471,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 62,
+     "ms": 1253,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1560,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 64,
+     "ms": 1254,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1746,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 169,
+     "ms": 1814,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1963,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 61,
+     "ms": 1949,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2048,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 75,
+     "ms": 1481,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 74,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 169,
+     "ms": 1858,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 2,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0013728000000000004,
+    "uncached": 0.0015492499999999998,
+    "output": 0.00061264
+   },
+   "tok": {
+    "input": 30985,
+    "cacheRead": 137280,
+    "cacheWrite": 0,
+    "output": 3829
+   },
+   "errors": 0,
+   "n_calls": 26,
+   "mix": {
+    "strong": 0,
+    "cheap": 26
+   },
+   "trial": "runs/heldout/B/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__ccyk4Vx",
+   "receipt": null
+  },
+  {
+   "task": "sigma67__ytmusicapi-909_interface",
+   "config": "B",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 69.9,
+   "calls": [
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2262,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 133,
+     "ms": 1672,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 666,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 77,
+     "ms": 1263,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1109,
+     "cacheRead": 2112,
+     "cacheWrite": 0,
+     "output": 60,
+     "ms": 905,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 8162,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 104,
+     "ms": 1463,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2033,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 57,
+     "ms": 2231,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 3620,
+     "cacheRead": 6336,
+     "cacheWrite": 0,
+     "output": 185,
+     "ms": 2083,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1841,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 81,
+     "ms": 1456,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2758,
+     "cacheRead": 8448,
+     "cacheWrite": 0,
+     "output": 640,
+     "ms": 4725,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1363,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 57,
+     "ms": 2328,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1459,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 72,
+     "ms": 2321,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1880,
+     "cacheRead": 10560,
+     "cacheWrite": 0,
+     "output": 604,
+     "ms": 4445,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 424,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 94,
+     "ms": 1779,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 620,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 87,
+     "ms": 1619,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 733,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 69,
+     "ms": 1544,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 828,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 135,
+     "ms": 1685,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1050,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 939,
+     "ms": 7094,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 2074,
+     "cacheRead": 12672,
+     "cacheWrite": 0,
+     "output": 100,
+     "ms": 2055,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 104,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 187,
+     "ms": 2150,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 352,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 162,
+     "ms": 1931,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 534,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 241,
+     "ms": 2783,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 836,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 187,
+     "ms": 1968,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1048,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 834,
+     "ms": 5629,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 1975,
+     "cacheRead": 14784,
+     "cacheWrite": 0,
+     "output": 186,
+     "ms": 3540,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 78,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 79,
+     "ms": 1429,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 518,
+     "cacheRead": 16896,
+     "cacheWrite": 0,
+     "output": 72,
+     "ms": 1600,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "cheap",
+     "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1,
+     "stop": "aborted"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.00264,
+    "uncached": 0.0019163499999999998,
+    "output": 0.00087072
+   },
+   "tok": {
+    "input": 38327,
+    "cacheRead": 264000,
+    "cacheWrite": 0,
+    "output": 5442
+   },
+   "errors": 0,
+   "n_calls": 26,
+   "mix": {
+    "strong": 0,
+    "cheap": 26
+   },
+   "trial": "runs/heldout/B/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__i2QS92z",
+   "receipt": null
+  }
+ ],
+ "Best": [
+  {
+   "task": "nesquena__hermes-webui-330_interface",
+   "config": "Best",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 633.3,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16047,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15327,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15749,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2124,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 156,
+     "ms": 18754,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 3750,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 259,
+     "ms": 14358,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 27152,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 351,
+     "ms": 45958,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 7756,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15620,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 10399,
+     "cacheRead": 27136,
+     "cacheWrite": 0,
+     "output": 640,
+     "ms": 34071,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16419,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15664,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16575,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4570,
+     "cacheRead": 37504,
+     "cacheWrite": 0,
+     "output": 557,
+     "ms": 31222,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 978,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 349,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 12124,
+     "cacheRead": 41984,
+     "cacheWrite": 0,
+     "output": 555,
+     "ms": 35920,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 8308,
+     "cacheRead": 54016,
+     "cacheWrite": 0,
+     "output": 581,
+     "ms": 76724,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 9249,
+     "cacheRead": 62208,
+     "cacheWrite": 0,
+     "output": 545,
+     "ms": 52557,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 16702,
+     "cacheRead": 71424,
+     "cacheWrite": 0,
+     "output": 453,
+     "ms": 21675,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 8472,
+     "cacheRead": 88064,
+     "cacheWrite": 0,
+     "output": 661,
+     "ms": 30065,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 2098,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 10152,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 2487,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 5393,
+     "cacheRead": 96512,
+     "cacheWrite": 0,
+     "output": 342,
+     "ms": 37815,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16278,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.08619263999999999,
+    "uncached": 0.027385478999999997,
+    "output": 0.04131
+   },
+   "tok": {
+    "input": 108243,
+    "cacheRead": 478848,
+    "cacheWrite": 0,
+    "output": 5100
+   },
+   "errors": 14,
+   "n_calls": 25,
+   "mix": {
+    "strong": 25,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/Best/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__VJxUC3m",
+   "receipt": "runs/heldout/Best/nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__VJxUC3m/agent/router/receipt-nesquena__hermes-webui-330_inter__VJxUC3m.json"
+  },
+  {
+   "task": "pyinfra-dev__pyinfra-1679_interface",
+   "config": "Best",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 642.6,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15988,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15401,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2271,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 329,
+     "ms": 28111,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4536,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 287,
+     "ms": 13639,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 7617,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 350,
+     "ms": 19074,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15965,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 305,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 812,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 13304,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 484,
+     "ms": 26146,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 2819,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15928,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2311,
+     "cacheRead": 13184,
+     "cacheWrite": 0,
+     "output": 160,
+     "ms": 21624,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 240,
+     "cacheRead": 15488,
+     "cacheWrite": 0,
+     "output": 914,
+     "ms": 90805,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16132,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 17555,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 432,
+     "ms": 72705,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16814,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15912,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16207,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 18026,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 273,
+     "ms": 15627,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 13640,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 442,
+     "cacheRead": 17920,
+     "cacheWrite": 0,
+     "output": 1101,
+     "ms": 72033,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2356,
+     "cacheRead": 18304,
+     "cacheWrite": 0,
+     "output": 228,
+     "ms": 31148,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2766,
+     "cacheRead": 20608,
+     "cacheWrite": 0,
+     "output": 394,
+     "ms": 20520,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 828,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15557,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.015390719999999998,
+    "uncached": 0.018070272,
+    "output": 0.0401112
+   },
+   "tok": {
+    "input": 71424,
+    "cacheRead": 85504,
+    "cacheWrite": 0,
+    "output": 4952
+   },
+   "errors": 14,
+   "n_calls": 25,
+   "mix": {
+    "strong": 25,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/Best/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__zCXftti",
+   "receipt": "runs/heldout/Best/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__zCXftti/agent/router/receipt-pyinfra-dev__pyinfra-1679_interf__zCXftti.json"
+  },
+  {
+   "task": "copier-org__copier-2646",
+   "config": "Best",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 65.8,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15857,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15327,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 553,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15678,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.0,
+    "uncached": 0.0,
+    "output": 0.0
+   },
+   "tok": {
+    "input": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 0
+   },
+   "errors": 4,
+   "n_calls": 4,
+   "mix": {
+    "strong": 4,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/Best/copier-org__copier-2646/copier-org__copier-2646__495RBdf",
+   "receipt": "runs/heldout/Best/copier-org__copier-2646/copier-org__copier-2646__495RBdf/agent/router/receipt-copier-org__copier-2646__495RBdf.json"
+  },
+  {
+   "task": "olofk__fusesoc-776_interface",
+   "config": "Best",
+   "ran": true,
+   "reward": 1.0,
+   "passed": true,
+   "exception": null,
+   "wall_s": 622.5,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 1912,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 304,
+     "ms": 25036,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15813,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15474,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4370,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 301,
+     "ms": 37488,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16480,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15668,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 9943,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 308,
+     "ms": 29896,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 742,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 292,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 798,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 4871,
+     "cacheRead": 9856,
+     "cacheWrite": 0,
+     "output": 467,
+     "ms": 100862,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15993,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 18168,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 875,
+     "ms": 44611,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2336,
+     "cacheRead": 18048,
+     "cacheWrite": 0,
+     "output": 657,
+     "ms": 27920,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 734,
+     "cacheRead": 20352,
+     "cacheWrite": 0,
+     "output": 155,
+     "ms": 35395,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 294,
+     "cacheRead": 20992,
+     "cacheWrite": 0,
+     "output": 214,
+     "ms": 37750,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 15972,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 295,
+     "cacheRead": 21248,
+     "cacheWrite": 0,
+     "output": 476,
+     "ms": 21446,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2627,
+     "cacheRead": 21504,
+     "cacheWrite": 0,
+     "output": 374,
+     "ms": 63478,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16722,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1623,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16454,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 11483,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.02016,
+    "uncached": 0.01152415,
+    "output": 0.0334611
+   },
+   "tok": {
+    "input": 45550,
+    "cacheRead": 112000,
+    "cacheWrite": 0,
+    "output": 4131
+   },
+   "errors": 13,
+   "n_calls": 23,
+   "mix": {
+    "strong": 23,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/Best/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__Z2ek8Kn",
+   "receipt": "runs/heldout/Best/olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__Z2ek8Kn/agent/router/receipt-olofk__fusesoc-776_interface__Z2ek8Kn.json"
+  },
+  {
+   "task": "sigma67__ytmusicapi-909_interface",
+   "config": "Best",
+   "ran": true,
+   "reward": 0.0,
+   "passed": false,
+   "exception": null,
+   "wall_s": 229.9,
+   "calls": [
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2090,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 141,
+     "ms": 70332,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2689,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 100,
+     "ms": 8616,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 2006,
+     "cacheRead": 2048,
+     "cacheWrite": 0,
+     "output": 305,
+     "ms": 31436,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 641,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 10243,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 413,
+     "ms": 32406,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 779,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 374,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 16045,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 19259,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 269,
+     "ms": 22479,
+     "stop": "toolUse"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 1714,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 2477,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 4941,
+     "stop": "error"
+    },
+    {
+     "tier": "strong",
+     "model": "nvidia/moonshotai/kimi-k3.1-pro",
+     "input": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 0,
+     "ms": 919,
+     "stop": "error"
+    }
+   ],
+   "switches": 0,
+   "cost": {
+    "cached": 0.00036864,
+    "uncached": 0.009180611,
+    "output": 0.009946799999999999
+   },
+   "tok": {
+    "input": 36287,
+    "cacheRead": 2048,
+    "cacheWrite": 0,
+    "output": 1228
+   },
+   "errors": 8,
+   "n_calls": 13,
+   "mix": {
+    "strong": 13,
+    "cheap": 0
+   },
+   "trial": "runs/heldout/Best/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__wpeHY8P",
+   "receipt": "runs/heldout/Best/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__wpeHY8P/agent/router/receipt-sigma67__ytmusicapi-909_interfac__wpeHY8P.json"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26880-2cfc-7797-b6e0-4d274a273e7a",
+  "agent": {
+    "name": "pi-pinned",
+    "version": "1.10.0",
+    "model_name": "nvidia/moonshotai/kimi-k3.1-pro"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T04:26:00.711Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "03e43e8e",
+        "pi_parent_id": "a8986dfb"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T04:26:33.149Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "I\u2019ll trace the temporary-clone lifecycle, reproduce the leak on failure, and add a focused fix with regression coverage.",
+      "reasoning_content": "I need respond to user issue likely repository /testbed. Should inspect. I have coding assistant must inspect and modify. Should understand task likely bug fix in Copier. Should be efficient 25 turns. Start ls git status.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-24acd3a8-892d-4166-81ac-efc7bd5fca49",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pwd && ls -la && git status --short && git log -5 --oneline",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-24acd3a8-892d-4166-81ac-efc7bd5fca49",
+            "content": "/testbed\ntotal 480\ndrwxrwxrwx 10 root root   4096 May 17  2026 .\ndrwxr-xr-x  1 root root   4096 Dec 12 04:25 ..\ndrwxrwxrwx  2 root root   4096 May 17  2026 .devcontainer\n-rw-r--r--  1 root root    275 May 17  2026 .editorconfig\n-rw-r--r--  1 root root    268 May 17  2026 .envrc\ndrwxrwxrwx  8 root root   4096 May 17  2026 .git\ndrwxrwxrwx  4 root root   4096 May 17  2026 .github\n-rw-r--r--  1 root root    660 May 17  2026 .gitignore\n-rw-r--r--  1 root root    406 May 17  2026 .gitpod.yml\n-rw-r--r--  1 root root   2248 May 17  2026 .pre-commit-config.yaml\n-rw-r--r--  1 root root     40 May 17  2026 .prettierignore\n-rw-r--r--  1 root root     33 May 17  2026 .prettierrc.yml\n-rw-r--r--  1 root root      5 May 17  2026 .python-version\n-rw-r--r--  1 root root    374 May 17  2026 .readthedocs.yml\ndrwxrwxrwx  2 root root   4096 May 17  2026 .vscode\n-rw-r--r--  1 root root  25562 May 17  2026 CHANGELOG.md\n-rw-r--r--  1 root root   8030 May 17  2026 CONTRIBUTING.md\n-rw-r--r--  1 root root   1076 May 17  2026 LICENSE\n-rw-r--r--  1 root root   9681 May 17  2026 README.md\ndrwxrwxrwx  2 root root   4096 May 17  2026 copier\n-rw-r--r--  1 root root    596 May 17  2026 devbox.json\n-rw-r--r--  1 root root   9110 May 17  2026 devbox.lock\n-rw-r--r--  1 root root   1621 May 17  2026 devtasks.py\ndrwxrwxrwx  4 root root   4096 May 17  2026 docs\ndrwxrwxrwx  3 root root   4096 May 17  2026 img\n-rw-r--r--  1 root root   3117 May 17  2026 mkdocs.yml\n-rw-r--r--  1 root root    658 May 17  2026 mkdocs_hooks.py\n-rw-r--r--  1 root root   4839 May 17  2026 pyproject.toml\n-rw-r--r--  1 root root   1466 May 17  2026 renovate.json\ndrwxrwxrwx 21 root root   4096 May 17  2026 tests\n-rw-r--r--  1 root root 317515 May 17  2026 uv.lock\ne05ddfe fix: avoid double-escaping backslashes in Git paths with PathSpec v1.1.0+\n710b826 build(deps): update dependency pathspec to v1.1.0\nbd244c6 build(deps): update dependency ruff to v0.15.12\n3553d23 build(deps): update dependency packaging to v26.2\nc1bbbe4 build(deps): update dependency inline-snapshot to v0.32.7",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1549,
+        "completion_tokens": 150,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 48,
+          "pi_total_tokens": 1699
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "abf7820d",
+        "pi_parent_id": "03e43e8e",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-a639de80-5f86-49a9-927d-4de5d22d66b4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T04:26:49.070Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "reasoning_content": "Should inspect files vcs.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-c4f89382-9df5-4a53-92c0-41c7dcc2ece2",
+          "function_name": "bash",
+          "arguments": {
+            "command": "rg -n \"TemporaryDirectory|mkdtemp|_vcs\\.clone|clone\" copier tests/test_vcs.py tests | head -200",
+            "timeout": 30
+          }
+        },
+        {
+          "tool_call_id": "call-db8a8c31-befc-4ca6-bd6e-4b9cafcd2fd6",
+          "function_name": "read",
+          "arguments": {
+            "path": "copier/vcs.py"
+          }
+        },
+        {
+          "tool_call_id": "call-f427fe46-465a-4e2d-9303-01f5c1859054",
+          "function_name": "read",
+          "arguments": {
+            "path": "pyproject.toml",
+            "offset": 1,
+            "limit": 240
+          }
+        },
+        {
+          "tool_call_id": "call-435299ae-f796-408f-b235-e20b39abc9bb",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find tests -maxdepth 2 -type f -name '*vcs*' -o -name '*update*' | sort",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-c4f89382-9df5-4a53-92c0-41c7dcc2ece2",
+            "content": "/bin/bash: line 1: rg: command not found",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "call-db8a8c31-befc-4ca6-bd6e-4b9cafcd2fd6",
+            "content": "\"\"\"Deprecated: module is intended for internal use only.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import TYPE_CHECKING, Any\n\nfrom copier import _vcs\nfrom copier._deprecation import (\n    deprecate_member_as_internal,\n    deprecate_module_as_internal,\n)\n\nif TYPE_CHECKING:\n    from copier._vcs import *  # noqa: F403\n\n\ndeprecate_module_as_internal(__name__)\n\n\ndef __getattr__(name: str) -> Any:\n    if not name.startswith(\"_\"):\n        deprecate_member_as_internal(name, __name__)\n    return getattr(_vcs, name)",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "call-f427fe46-465a-4e2d-9303-01f5c1859054",
+            "content": "[project]\nname = \"copier\"\ndynamic = [\"version\"]\ndescription = \"A library for rendering project templates.\"\nlicense = { text = \"MIT\" }\nrequires-python = \">=3.10\"\nclassifiers = [\n  \"Development Status :: 5 - Production/Stable\",\n  \"Intended Audience :: Developers\",\n  \"License :: OSI Approved :: MIT License\",\n  \"Programming Language :: Python :: 3\",\n  \"Programming Language :: Python :: 3.10\",\n  \"Programming Language :: Python :: 3.11\",\n  \"Programming Language :: Python :: 3.12\",\n  \"Programming Language :: Python :: 3.13\",\n  \"Programming Language :: Python :: 3.14\",\n]\nauthors = [{ name = \"Ben Felder\", email = \"ben@felder.io\" }]\nreadme = \"README.md\"\ndependencies = [\n  \"colorama>=0.4.6\",\n  \"dunamai>=1.7.0\",\n  \"funcy>=1.17\",\n  \"jinja2>=3.1.5\",\n  \"jinja2-ansible-filters>=1.3.1\",\n  \"packaging>=23.0\",\n  \"pathspec>=0.9.0\",\n  \"plumbum>=1.6.9\",\n  \"pydantic>=2.4.2\",\n  \"pygments>=2.7.1\",\n  \"pyyaml>=5.3.1\",\n  \"questionary>=1.8.1\",\n  \"platformdirs>=4.3.6\",\n  \"typing-extensions>=4.0.0,<5.0.0; python_version < '3.11'\",\n]\n\n[project.urls]\nhomepage = \"https://github.com/copier-org/copier\"\nrepository = \"https://github.com/copier-org/copier\"\n\"Bug Tracker\" = \"https://github.com/copier-org/copier/issues\"\n\n[project.scripts]\ncopier = \"copier.__main__:CopierApp.run\"\n\n[dependency-groups]\ndev = [\n  \"codespell[toml]==2.4.2\",\n  \"commitizen==4.13.10\",\n  \"inline-snapshot==0.32.7\",\n  \"mypy==1.20.2\",\n  \"pexpect==4.9.0\",\n  \"poethepoet==0.44.0\",\n  \"pre-commit==4.6.0\",\n  \"pytest==9.0.3\",\n  \"pytest-cov==7.1.0\",\n  \"pytest-gitconfig==0.9.0\",\n  \"pytest-xdist==3.8.0\",\n  \"ruff==0.15.12\",\n  \"rumdl==0.1.81\",\n  \"taplo==0.9.3\",\n  \"types-backports==0.1.3\",\n  \"types-colorama==0.4.15.20260408\",\n  \"types-pygments==2.20.0.20260408\",\n  \"types-pyyaml==6.0.12.20260408\",\n  \"typing-extensions==4.15.0; python_version < '<3.10'\",\n]\ndocs = [\n  \"markdown-exec==1.12.1\",\n  \"mkdocs-material==9.7.6\",\n  \"mkdocs-redirects==1.2.3\",\n  \"mkdocstrings[python]==1.0.4\",\n]\n\n[tool.poe.tasks.coverage]\ncmd = \"pytest --cov-report html --cov copier copier tests\"\nhelp = \"generate an HTML report of the coverage\"\n\n[tool.poe.tasks.dev-setup]\nscript = \"devtasks:dev_setup\"\nhelp = \"set up local development environment\"\n\n[tool.poe.tasks.docs]\ncmd = \"mkdocs serve\"\nhelp = \"start local docs server\"\n\n[tool.poe.tasks.lint]\nscript = \"devtasks:lint\"\nhelp = \"check (and auto-fix) style with pre-commit\"\n\n[tool.poe.tasks.test]\ncmd = \"pytest --color=yes\"\nhelp = \"run tests\"\n\n[tool.poe.tasks.types]\ncmd = \"mypy .\"\nhelp = \"run the type (mypy) checker on the codebase\"\n\n[tool.ruff.lint]\nextend-select = [\n  \"ARG\",\n  \"B\",\n  \"C90\",\n  \"D\",\n  \"E\",\n  \"F\",\n  \"FA\",\n  \"I\",\n  \"PERF\",\n  \"PGH\",\n  \"PTH\",\n  \"UP\",\n  \"W505\", # doc-line-too-long\n]\nextend-ignore = ['B028', \"B904\", \"D105\", \"D107\", \"E501\"]\n\n[tool.ruff.lint.per-file-ignores]\n\"tests/**\" = [\"D\"]\n\n[tool.ruff.lint.isort]\ncombine-as-imports = true\nknown-first-party = [\"copier\"]\n\n[tool.ruff.lint.pydocstyle]\nconvention = \"google\"\n\n[tool.ruff.lint.pycodestyle]\nmax-doc-length = 88\nignore-overlong-task-comments = true\n\n[tool.ruff.lint.pyupgrade]\nkeep-runtime-typing = true\n\n[tool.mypy]\nstrict = true\nplugins = [\"pydantic.mypy\"]\n\n[[tool.mypy.overrides]]\nmodule = [\n  \"coverage.tracer\",\n  \"funcy\",\n  \"pexpect.*\",\n  \"plumbum.*\",\n  \"poethepoet.app\",\n]\nignore_missing_imports = true\n\n[[tool.mypy.overrides]]\nmodule = [\n  \"copier._subproject\",\n  \"copier._template\",\n  \"copier._tools\",\n  \"copier._user_data\",\n  \"copier._vcs\",\n  \"copier.subproject\",\n  \"copier.template\",\n  \"copier.tools\",\n  \"copier.user_data\",\n  \"copier.vcs\",\n]\nwarn_return_any = false\n\n[[tool.mypy.overrides]]\nmodule = [\"tests.test_cli\", \"tests.test_prompt\"]\ndisable_error_code = [\"no-untyped-def\"]\n\n[[tool.mypy.overrides]]\nmodule = \"mkdocs_hooks\"\ndisable_error_code = [\"import-not-found\"]\n\n[tool.pytest.ini_options]\naddopts = \"-n auto -ra\"\nmarkers = [\"impure: needs network or is not 100% reproducible\"]\n\n[tool.coverage.run]\nomit = [\n  # Ignore deprecated modules\n  \"copier/cli.py\",\n  \"copier/jinja_ext.py\",\n  \"copier/main.py\",\n  \"copier/subproject.py\",\n  \"copier/template.py\",\n  \"copier/tools.py\",\n  \"copier/types.py\",\n  \"copier/user_data.py\",\n  \"copier/vcs.py\",\n]\n\n[tool.commitizen]\nannotated_tag = true\nchangelog_incremental = true\ntag_format = \"v$version\"\nupdate_changelog_on_bump = true\nversion = \"9.14.3\"\n\n[tool.codespell]\n# Ref: https://github.com/codespell-project/codespell#using-a-config-file\nskip = '.git*,*.svg,*.lock,*.css,pyproject.toml,.mypy_cache,.venv'\ncheck-hidden = true\nignore-regex = '\\bla vie\\b'\nignore-words-list = 'ans'\n\n[tool.rumdl]\nflavor = \"mkdocs\"\nline_length = 88\n\n[tool.rumdl.MD013]\nreflow = true\ncode-blocks = false\n\n[tool.rumdl.MD029]\nstyle = \"one\"\n\n[tool.rumdl.MD033]\nallowed-elements = [\"br\", \"code\"]\n\n[tool.rumdl.MD060]\nenabled = true\n\n[tool.hatch.version]\nsource = \"vcs\"\n\n[build-system]\nrequires = [\"hatchling\", \"hatch-vcs\"]\nbuild-backend = \"hatchling.build\"",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "call-435299ae-f796-408f-b235-e20b39abc9bb",
+            "content": "tests/demo_updatediff_repo.bundle\ntests/test_check_update.py\ntests/test_demo_update_tasks.py\ntests/test_updatediff.py\ntests/test_vcs.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2620,
+        "completion_tokens": 263,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 101,
+          "pi_total_tokens": 2883
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "bd2a8d06",
+        "pi_parent_id": "ad44ee77",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-088d0fff-43b3-490e-8fad-b147b8aae012",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T04:27:05.187Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9cf39244",
+        "pi_parent_id": "b3e7ec1b",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T04:27:22.552Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b243a9de",
+        "pi_parent_id": "6d3bace1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T04:27:42.444Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3a23c5de",
+        "pi_parent_id": "f6b8ce85",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T04:28:06.262Z",
+      "source": "agent",
+      "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f4df92e6",
+        "pi_parent_id": "6ebc6041",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 4169,
+    "total_completion_tokens": 413,
+    "total_cached_tokens": 0,
+    "total_steps": 7,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 149,
+      "pi_total_tokens": 4582
+    }
+  }
+}

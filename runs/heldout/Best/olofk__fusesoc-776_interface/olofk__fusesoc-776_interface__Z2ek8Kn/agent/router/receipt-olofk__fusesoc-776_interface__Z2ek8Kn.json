@@ -1,0 +1,23 @@
+{
+  "kind": "receipt",
+  "engine": "rules",
+  "policy_version": "1.4.0",
+  "aborted": false,
+  "calls": 23,
+  "model_mix": {
+    "cheap": 0,
+    "strong": 23
+  },
+  "switches": 0,
+  "reference_cost_usd": {
+    "cached_input": 0.02016,
+    "uncached_input": 0.011524,
+    "output": 0.033461,
+    "total": 0.065145
+  },
+  "actual_spend_usd": 0,
+  "cache_hit_rate": 0.710885,
+  "median_latency_ms": 16489,
+  "estimated_cost_if_stayed_on_config_A_model_usd": 0.065145,
+  "estimate_note": "ESTIMATE: re-prices the same tokens and cache hits at the strong model's prices; a pinned run would take a different path."
+}

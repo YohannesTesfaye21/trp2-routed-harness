@@ -12,6 +12,7 @@ Pi events ──► features ──► engine.suggest() ──► estimateSwitch
 ## Engines and their shared interface
 Both engines implement `Engine.suggest(features, signalLimits, stepDownRule) → {tier, struggling, confidence, reason}` (`extension/engines.ts`). Neither uses an LLM. `features` come only from Pi events: last command failed (bash `exit_code ≠ 0`), tests failing (regex on test output), most edits to one file, turns without progress, calm turns, current tier.
 - **rules**: any firing signal → strong/struggling; calm ≥ N on strong → cheap. One failure is enough.
+  **Held-out finding (FAILURES.md, F-1):** "no progress for 4 turns" also fires during normal exploration and outranks the calm rule, so on the held-out tasks the rules engine never stepped down.
 - **score**: weighted sum 0.35·failed + 0.35·tests + 0.15·edits/3 + 0.15·no-progress/4; ≥ 0.50 → struggling. One failure (0.35) is **not** enough; it needs corroboration. Weights are hand-set, not trained.
 
 The engine is chosen by `"engine"` in the policy (or `ROUTER_ENGINE`). Swapping it changes no policy code. Floors and limits are applied **after** the engine answers (`policy.ts decide()`), so an engine cannot go below a floor (`tests/policy.test.ts`). **Jev was not used:** it needs a Vercel AI Gateway key, which costs money and breaks the course's $0 rule. Best = rules engine.
@@ -30,7 +31,7 @@ Before every decision both options are priced for the **next** call, with the re
 
 Worked example (Gemini-style prices, cache read 5% of input): 60K-token prefix, warm on strong. Stay = 60K × $0.075/M = $0.0045; switch = 60K × $0.30/M = $0.018. The "cheaper" model costs 4× more on the next call; the switch pays only if later turns save more. After 300 s idle both caches are cold and the premium turns negative.
 With policy 1.4.0's prices the picture flips: Kimi's cached input costs $0.18/M (71% of its input price), so stay = 60K × $0.18/M = $0.0108 while switch = 60K × $0.05/M = $0.003. **Stepping down is cheaper even from a warm cache**, and the premium check rarely blocks a step-down. Both cases are unit tests (`tests/policy.test.ts`).
-Known weakness: "warm" means "answered within 300 s". On NVIDIA, Kimi has reported `cacheRead = 0` on every call so far, so a switch back to Kimi can be priced as partly cached but billed fully uncached (predicted as INC-01 in PREDICTIONS.md).
+Known weakness: "warm" means "answered within 300 s". In the held-out runs Kimi's cache hits on NVIDIA came and went (often 0 right after an error), so a switch back to Kimi can be priced as partly cached but billed uncached (predicted as INC-01; not observed, because no switch happened).
 
 ## What each switch loses
 Logged as `context_lost_on_switch` in the decision record: (1) the previous model's reasoning: Pi drops another model's thinking blocks and thought signatures (`pi-ai transform-messages.js`); (2) provider-specific tool/reasoning formats; (3) the previous model's warm prompt cache.

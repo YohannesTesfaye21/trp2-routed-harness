@@ -14,11 +14,12 @@ Every gap we know of, worst first. If a figure or claim depends on one, CLAIMS.m
 
 ## Plugin behaviour
 
-8. **The cache-warm test is time-only.** A model counts as warm if it answered within `cache_ttl_seconds` (300 s, the same for both models; the real TTLs on NVIDIA are not documented to us). On NVIDIA, Kimi reported `cacheRead = 0` on every tuning call, so a switch back to Kimi may be priced as partly cached but billed fully uncached. (Predicted as INC-01.)
+8. **The cache-warm test is time-only.** A model counts as warm if it answered within `cache_ttl_seconds` (300 s, the same for both models; the real TTLs on NVIDIA are not documented to us). In tuning, Kimi on NVIDIA reported `cacheRead = 0` on every call. In the held-out runs it did report cache reads once the prefix grew, but they still dropped to 0 at random, often after an error (RESULTS.md, note 7). So "answered within 300 s" does not guarantee a cache hit. (Predicted as INC-01; not observed, because no switch happened.)
 9. **The new-token estimate is rough.** Tool output size ÷ 4 characters per token.
 10. **Test-failure detection is a regex** (`failed`, `FAILED`, `AssertionError`, `ERROR`, `Traceback`) on bash output. It can miss failures from unusual test runners, or fire on log lines that contain "ERROR".
-11. **"Turns without progress" counts reads as no progress.** A careful exploration phase can trip the signal on strong (it only raises effort there).
-12. **The latency target (60 s per call) is reported, not enforced.** No routing rule uses it.
+11. **"Turns without progress" counts reads as no progress, and it blocks every step-down. This decided the held-out result.** The signal turns on at turn 4 of normal exploration and stays on until the first edit. Because the rules engine checks firing signals before the calm rule, Best never stepped down on any held-out task (0 cheap calls). Before the runs I thought it "only raises effort there"; that was wrong. Details and the fix (not applied, frozen) are in FAILURES.md, F-1.
+12. **The latency target (60 s per call) is reported, not enforced, and there is no availability signal.** No routing rule uses latency or provider errors. When Kimi's queue was full, the plugin kept routing to Kimi until Pi's retries gave up (FAILURES.md, F-3).
+12a. **Provider errors count as turns.** An assistant message that ended in a 503/429 still advances `calmTurns` and `turnsWithoutProgress` (FAILURES.md, F-2).
 13. **The score engine is not benchmarked.** Best uses the rules engine. The score engine's weights are hand-set, it is covered only by offline tests, and it was not run on held-out tasks.
 14. **Effort changes and caching are not measured.** We do not know whether raising effort (low → high) invalidates the provider's cache on NVIDIA.
 15. **The sub-task tool depends on the agent choosing to call it.** It was tested live once (`traces/tuning/decisions-subtask-test.jsonl`). The policy cannot force a sub-task, and in the held-out runs the agent may never call it.
@@ -28,6 +29,9 @@ Every gap we know of, worst first. If a figure or claim depends on one, CLAIMS.m
 19. **"Cost of staying on config A's model" in the receipt is an estimate.** It re-prices the same tokens and cache hits at strong's prices. A real pinned run takes a different path (RESULTS.md has the real config A runs).
 
 ## Environment
+
+20a. **Provider overload confounds the held-out comparison.** 40 of A's 90 calls and 53 of Best's 90 calls ended in a NVIDIA 503/429/502. Pi's retries gave up and ended the run on 3 of 5 A tasks and 4 of 5 Best tasks; on copier-2646 neither got a real attempt (RESULTS.md, "How each run ended"). Cheap-model calls (B) had no errors.
+20b. **Harbor passes API keys on the `docker compose exec` command line** (`-e KEY=value`), so they are visible in the host's process list while a run is going. They are not written to any file in this repo (we checked every file under `runs/` and `traces/` for the key values before committing). All keys used this week will be regenerated after submission.
 
 20. **NVIDIA free-tier limits are not published to us.** Kimi on NVIDIA returned `503 queue max_wait_ms limit reached` several times in testing. Pi retries, but this adds latency and can end a turn in error. Latency figures include this queueing.
 21. **Requesty's free Nemotron Ultra was rate-limited upstream on every attempt** (4 tries), so it was not used.

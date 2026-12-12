@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "4588b340-1bdf-496d-8b14-b0a9f26b1472",
+    "started_at": "2026-12-12T06:28:54.811603",
+    "updated_at": "2026-12-12T06:32:08.006539",
+    "finished_at": "2026-12-12T06:32:08.006539",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi-pinned__nvidia/nvidia/nemotron-3.5-lightning-30b-a3b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "sigma67__ytmusicapi-909_interfac__i2QS92z"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 302327,
+        "n_cache_tokens": 264000,
+        "n_output_tokens": 5442,
+        "cost_usd": null
+    }
+}

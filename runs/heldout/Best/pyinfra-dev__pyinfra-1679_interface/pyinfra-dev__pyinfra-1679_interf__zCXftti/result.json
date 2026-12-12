@@ -1,0 +1,140 @@
+{
+    "schema_version": 1,
+    "id": "1a09512e-73f7-4f96-a8d4-66d76cf7eff7",
+    "task_name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+    "trial_name": "pyinfra-dev__pyinfra-1679_interf__zCXftti",
+    "trial_uri": "file:///Users/m2pro/Desktop/JO_PRO/10x-academy/Week1/trp2-routed-harness/runs/heldout/Best/pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__zCXftti",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "pyinfra-dev__pyinfra-1679_interface",
+        "ref": "latest"
+    },
+    "source": null,
+    "task_checksum": "2a4a48d37133860ecbd3d6c907d526b0f308b73a72bfee561407ba170ecf6241",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/pyinfra-dev__pyinfra-1679_interface",
+            "ref": "latest",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "pyinfra-dev__pyinfra-1679_interf__zCXftti",
+        "trials_dir": "runs/heldout/Best/pyinfra-dev__pyinfra-1679_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "harbor_agent.routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.10.0",
+                "max_turns": 25
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "66ed1360-f364-4512-80f5-ce941a15913e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi-copper-route",
+        "version": "1.10.0",
+        "model_info": {
+            "name": "nvidia/moonshotai/kimi-k3.1-pro",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 156928,
+        "n_cache_tokens": 85504,
+        "n_output_tokens": 4952,
+        "cost_usd": null,
+        "model_usage": {
+            "nvidia/moonshotai/kimi-k3.1-pro": {
+                "n_input_tokens": 156928,
+                "n_cache_tokens": 85504,
+                "n_output_tokens": 4952,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T03:25:20.578846Z",
+    "finished_at": "2026-12-12T03:37:20.887697Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T03:25:20.615885Z",
+        "finished_at": "2026-12-12T03:25:25.262258Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T03:25:25.262541Z",
+        "finished_at": "2026-12-12T03:26:30.458390Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T03:26:30.470834Z",
+        "finished_at": "2026-12-12T03:37:13.044551Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T03:37:13.583034Z",
+        "finished_at": "2026-12-12T03:37:16.760088Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,22 @@
+Skipping image OS validation for hb__2afc6f7942392f324530d47458610a33: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0 && pi --version
+Command outputs captured
+docker compose cp failed; retrying upload with tar stream: Docker compose command failed for environment sigma67__ytmusicapi-909_interface. Command: docker compose --project-name sigma67__ytmusicapi-909_interfac__wpehy8p__env --project-directory /Users/m2pro/.cache/harbor/tasks/packages/swe-rebench/sigma67__ytmusicapi-909_interface/0ae897d34831274cdc8d8d25139898c0ef06074dc5c72982fac63b3123af9988/environment -f /private/var/folders/qv/p6tpm6b50fgcgn_9jg0rk7t00000gp/T/tmpdopyl3ki/sigma67__ytmusicapi-909_interfac__wpeHY8P__env-docker-compose-resources.json -f /Users/m2pro/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/qv/p6tpm6b50fgcgn_9jg0rk7t00000gp/T/tmppmjhyqwi/docker-compose-environment.json -f /private/var/folders/qv/p6tpm6b50fgcgn_9jg0rk7t00000gp/T/tmp2zah82sq/docker-compose-mounts.json cp /Users/m2pro/Desktop/JO_PRO/10x-academy/Week1/trp2-routed-harness/extension/. main:/tmp/copper-route/extension. Return code: 1. Stdout:  sigma67__ytmusicapi-909_interfac__wpehy8p__env-main-1 copy /Users/m2pro/Desktop/JO_PRO/10x-academy/Week1/trp2-routed-harness/extension/. to sigma67__ytmusicapi-909_interfac__wpehy8p__env-main-1:/tmp/copper-route/extension Copying
+Error response from daemon: Could not find the file /tmp/copper-route in container 8eb5df1dec601c5869cdecbe63db2096ec49a0fd784a03d04ab2d1159981c198
+. Stderr: None. 
+Running command: mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: pi_instruction_eeea00ea130345a69ef2507cc84bfb03="$PI_INSTRUCTION_EEEA00EA130345A69EF2507CC84BFB03"; unset PI_INSTRUCTION_EEEA00EA130345A69EF2507CC84BFB03; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_eeea00ea130345a69ef2507cc84bfb03" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model nvidia/moonshotai/kimi-k3.1-pro --extension /tmp/harbor-pi-agent/max-turns.ts --extension /tmp/copper-route/extension/index.ts 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to runs/heldout/Best/sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__wpeHY8P/agent/trajectory.json
+Collecting main service artifacts

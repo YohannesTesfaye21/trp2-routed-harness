@@ -1,0 +1,1298 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26846-b088-778f-9ced-e85f5f2a7be0",
+  "agent": {
+    "name": "pi-pinned",
+    "version": "1.10.0",
+    "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T03:23:13.546Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "3b304ce1",
+        "pi_parent_id": "c4ded2b8"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T03:23:16.149Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me understand the issue:\n\n1. When running `copier update` in a subproject, if it fails/aborted before completion, temporary directories in `/tmp/copier._vcs.clone...` are not being deleted\n2. Running multiple batch updates in CI pipelines causes disk to fill up over time\n3. The user wants these temp directories to be cleaned up automatically, or at least have an option to leave them for investigation\n\nLet me first explore the codebase to understand how copier handles temporary directories and VCS clones.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-9098cc17-3d1f-4bbd-877a-28a183b4add4",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find /testbed -type f -name \"*.py\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-9098cc17-3d1f-4bbd-877a-28a183b4add4",
+            "content": "/testbed/copier/_types.py\n/testbed/copier/_vcs.py\n/testbed/copier/_cli.py\n/testbed/copier/_settings.py\n/testbed/copier/errors.py\n/testbed/copier/_main.py\n/testbed/copier/_subproject.py\n/testbed/copier/_user_data.py\n/testbed/copier/subproject.py\n/testbed/copier/jinja_ext.py\n/testbed/copier/cli.py\n/testbed/copier/_template.py\n/testbed/copier/__main__.py\n/testbed/copier/tools.py\n/testbed/copier/_tools.py\n/testbed/copier/_deprecation.py\n/testbed/copier/main.py\n/testbed/copier/template.py\n/testbed/copier/settings.py\n/testbed/copier/__init__.py\n/testbed/copier/vcs.py\n/testbed/copier/user_data.py\n/testbed/copier/types.py\n/testbed/copier/_jinja_ext.py\n/testbed/devtasks.py\n/testbed/mkdocs_hooks.py\n/testbed/tests/test_config.py\n/testbed/tests/test_interrupts.py\n/testbed/tests/test_dynamic_file_structures.py\n/testbed/tests/test_context.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1879,
+        "completion_tokens": 153,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 111,
+          "pi_total_tokens": 2032
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5389eda0",
+        "pi_parent_id": "3b304ce1",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-b9bb93fc-72ed-4de5-8be8-b79cddda7f92",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T03:23:17.486Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look for VCS clone related code and temp directory handling.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-32b43e4b-bbe5-4054-b016-92c4cd2ef7ad",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"vcs.clone\\|_vcs\\|copier._vcs\" /testbed --include=\"*.py\" | head -40"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-32b43e4b-bbe5-4054-b016-92c4cd2ef7ad",
+            "content": "/testbed/copier/_main.py:from ._vcs import get_git\n/testbed/copier/_main.py:                \"vcs_ref\": lambda: self.resolved_vcs_ref,\n/testbed/copier/_main.py:    def resolved_vcs_ref(self) -> str | None:\n/testbed/copier/_main.py:        ref = self.resolved_vcs_ref\n/testbed/copier/_main.py:                vcs_ref=self.resolved_vcs_ref,\n/testbed/copier/_subproject.py:from ._vcs import get_git, is_in_git_repo\n/testbed/copier/_template.py:from ._vcs import clone, get_git, get_latest_tag, get_repo\n/testbed/copier/_tools.py:    from ._vcs import get_git\n/testbed/copier/vcs.py:from copier import _vcs\n/testbed/copier/vcs.py:    from copier._vcs import *  # noqa: F403\n/testbed/copier/vcs.py:    return getattr(_vcs, name)\n/testbed/tests/test_recopy.py:from copier._vcs import get_git\n/testbed/tests/test_updatediff.py:def test_update_vcs_ref_current(\n/testbed/tests/test_copy.py:def test_copy_with_non_version_tags_and_vcs_ref(\n/testbed/tests/test_copy.py:def test_copy_with_vcs_ref_branch(tmp_path_factory: pytest.TempPathFactory) -> None:\n/testbed/tests/test_vcs.py:from copier._vcs import (\n/testbed/tests/test_vcs.py:        \"copier._vcs.get_git\", return_value=mock.MagicMock(side_effect=_mock_git)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2317,
+        "completion_tokens": 70,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 14,
+          "pi_total_tokens": 2387
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "4d3349bd",
+        "pi_parent_id": "df5e6a99",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-ffbd8c67-83c0-4fb6-a336-6fc4a2cb471b",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T03:23:18.615Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the _vcs.py file to understand the clone functionality.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-45484378-0314-43bf-8830-a70dc8fc2bda",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_vcs.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-45484378-0314-43bf-8830-a70dc8fc2bda",
+            "content": "\"\"\"Utilities related to VCS.\"\"\"\n\nfrom __future__ import annotations\n\nimport re\nimport sys\nfrom contextlib import suppress\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory, mkdtemp\nfrom warnings import warn\n\nfrom packaging import version\nfrom packaging.version import InvalidVersion, Version\nfrom plumbum import TF, ProcessExecutionError, colors, local\nfrom plumbum.machines import LocalCommand\n\nfrom ._types import OptBool, OptStrOrPath, StrOrPath\nfrom .errors import DirtyLocalWarning, ShallowCloneWarning\n\nGIT_USER_NAME = \"Copier\"\nGIT_USER_EMAIL = \"copier@copier\"\n\n\nclass _PathStr(str):\n    \"\"\"A string that represents a path.\"\"\"\n\n\ndef get_git(context_dir: OptStrOrPath = None) -> LocalCommand:\n    \"\"\"Gets `git` command, or fails if it's not available.\"\"\"\n    command = local[\"git\"].with_env(\n        GIT_AUTHOR_NAME=GIT_USER_NAME,\n        GIT_AUTHOR_EMAIL=GIT_USER_EMAIL,\n        GIT_COMMITTER_NAME=GIT_USER_NAME,\n        GIT_COMMITTER_EMAIL=GIT_USER_EMAIL,\n    )\n    if context_dir:\n        command = command[\"-C\", context_dir]\n    return command\n\n\ndef get_git_version() -> Version:\n    \"\"\"Get the installed git version.\"\"\"\n    git = get_git()\n\n    return Version(re.findall(r\"\\d+\\.\\d+(?:\\.\\d+)?\", git(\"version\"))[0])\n\n\nGIT_PREFIX = (\"git@\", \"git://\", \"git+\", \"https://github.com/\", \"https://gitlab.com/\")\nGIT_POSTFIX = \".git\"\nREPLACEMENTS = (\n    (re.compile(r\"^gh:/?(.*\\.git)$\"), r\"https://github.com/\\1\"),\n    (re.compile(r\"^gh:/?(.*)$\"), r\"https://github.com/\\1.git\"),\n    (re.compile(r\"^gl:/?(.*\\.git)$\"), r\"https://gitlab.com/\\1\"),\n    (re.compile(r\"^gl:/?(.*)$\"), r\"https://gitlab.com/\\1.git\"),\n)\n\n\ndef is_git_repo_root(path: StrOrPath) -> bool:\n    \"\"\"Indicate if a given path is a git repo root directory.\"\"\"\n    try:\n        return (\n            Path(\n                get_git()(\"-C\", path, \"rev-parse\", \"--show-toplevel\").strip()\n            ).resolve()\n            == Path(path).resolve()\n        )\n    except (OSError, ProcessExecutionError):\n        return False\n\n\ndef is_in_git_repo(path: StrOrPath) -> bool:\n    \"\"\"Indicate if a given path is in a git repo directory.\"\"\"\n    try:\n        get_git()(\"-C\", path, \"rev-parse\", \"--show-toplevel\")\n        return True\n    except (OSError, ProcessExecutionError):\n        return False\n\n\ndef is_git_shallow_repo(path: StrOrPath) -> bool:\n    \"\"\"Indicate if a given path is a git shallow repo directory.\"\"\"\n    try:\n        return (\n            get_git()(\"-C\", path, \"rev-parse\", \"--is-shallow-repository\").strip()\n            == \"true\"\n        )\n    except (OSError, ProcessExecutionError):\n        return False\n\n\ndef is_git_bundle(path: Path) -> bool:\n    \"\"\"Indicate if a path is a valid git bundle.\"\"\"\n    with suppress(OSError):\n        path = path.resolve()\n    with TemporaryDirectory(prefix=f\"{__name__}.is_git_bundle.\") as dirname:\n        with local.cwd(dirname):\n            get_git()(\"init\")\n            return bool(get_git()[\"bundle\", \"verify\", path] & TF)\n\n\ndef get_repo(url: str) -> str | None:\n    \"\"\"Transform `url` into a git-parseable origin URL.\n\n    Args:\n        url:\n            Valid examples:\n\n            - gh:copier-org/copier\n            - gl:copier-org/copier\n            - git@github.com:copier-org/copier.git\n            - git+https://mywebsiteisagitrepo.example.com/\n            - /local/path/to/git/repo\n            - /local/path/to/git/bundle/file.bundle\n            - ~/path/to/git/repo\n            - ~/path/to/git/repo.bundle\n    \"\"\"\n    for pattern, replacement in REPLACEMENTS:\n        url = re.sub(pattern, replacement, url)\n\n    if url.endswith(GIT_POSTFIX) or url.startswith(GIT_PREFIX):\n        if url.startswith(\"git+\"):\n            return url[4:]\n        if url.startswith(\"https://\") and not url.endswith(GIT_POSTFIX):\n            return \"\".join((url, GIT_POSTFIX))\n        return url\n\n    url_path = Path(url)\n    if url.startswith(\"~\"):\n        url_path = url_path.expanduser()\n\n    if is_git_repo_root(url_path) or is_git_bundle(url_path):\n        return _PathStr(url_path.as_posix())\n\n    return None\n\n\ndef get_latest_tag(url: str, use_prereleases: OptBool = False) -> str:\n    \"\"\"Get latest git tag, sorted by PEP 440.\n\n    Args:\n        url:\n            Git-parseable URL of the repo. As returned by\n            [get_repo][copier.vcs.get_repo].\n        use_prereleases:\n            If `False`, skip prerelease git tags.\n\n    Returns:\n        The latest git tag, or `HEAD` if no valid tags are found.\n    \"\"\"\n    # For local Git repos, `git ls-remote` requires an absolute path to work correctly,\n    # it behaves unexpectedly with some relative paths, especially with parent path\n    # traversal.\n    #\n    # See:\n    # - https://github.com/copier-org/copier/issues/2589\n    # - https://stackoverflow.com/q/59981939\n    if isinstance(url, _PathStr):\n        url = Path(url).resolve().as_posix()\n    git = get_git()\n    all_tags = (\n        tag.split(\"\\t\", 1)[1].removeprefix(\"refs/tags/\")\n        for tag in git(\"ls-remote\", \"--tags\", \"--refs\", url).splitlines()\n    )\n    all_tags = (tag for tag in all_tags if valid_version(tag))\n    if not use_prereleases:\n        all_tags = (tag for tag in all_tags if not version.parse(tag).is_prerelease)\n    sorted_tags = sorted(all_tags, key=version.parse, reverse=True)\n    try:\n        return str(sorted_tags[0])\n    except IndexError:\n        print(\n            colors.warn | \"No git tags found in template; using HEAD as ref\",\n            file=sys.stderr,\n        )\n        return \"HEAD\"\n\n\ndef clone(url: str, ref: str = \"HEAD\") -> str:\n    \"\"\"Clone repo into some temporary destination.\n\n    Includes dirty changes for local templates by copying into a temp\n    directory and applying a wip commit there.\n\n    Args:\n        url:\n            Git-parseable URL of the repo. As returned by\n            [get_repo][copier.vcs.get_repo].\n        ref:\n            Reference to checkout. For Git repos, defaults to `HEAD`.\n    \"\"\"\n    git = get_git()\n    git_version = get_git_version()\n    location = mkdtemp(prefix=f\"{__name__}.clone.\")\n    _clone = git[\"clone\", \"--no-checkout\", url, location]\n    # Faster clones if possible\n    if git_version >= Version(\"2.27\"):\n        if url_match := re.match(\"(file://)?(.*)\", url):\n            file_url = url_match.groups()[-1]\n        else:\n            file_url = url\n        if is_git_shallow_repo(file_url):\n            warn(\n                f\"The repository '{url}' is a shallow clone, this might lead to unexpected \"\n                \"failure or unusually high resource consumption.\",\n                ShallowCloneWarning,\n            )\n        else:\n            _clone = _clone[\"--filter=blob:none\"]\n    _clone()\n    # Include dirty changes if checking out a local HEAD\n    url_abspath = Path(url).absolute()\n    if ref == \"HEAD\" and url_abspath.is_dir():\n        is_dirty = False\n        with local.cwd(url):\n            is_dirty = bool(git(\"status\", \"--porcelain\").strip())\n        if is_dirty:\n            with local.cwd(location):\n                git(\"--git-dir=.git\", f\"--work-tree={url_abspath}\", \"add\", \"-A\")\n                git(\n                    \"--git-dir=.git\",\n                    f\"--work-tree={url_abspath}\",\n                    \"commit\",\n                    \"-m\",\n                    \"Copier automated commit for draft changes\",\n                    \"--no-verify\",\n                    \"--no-gpg-sign\",\n                )\n                warn(\n                    \"Dirty template changes included automatically.\",\n                    DirtyLocalWarning,\n                )\n\n    with local.cwd(location):\n        ## The `git checkout -f <ref>` command doesn't works when repo is local, dirty\n        ## and core.fsmonitor is enabled\n        ## ref: https://github.com/copier-org/copier/issues/1887\n        git(\"-c\", \"core.fsmonitor=false\", \"checkout\", \"-f\", ref)\n        git(\"submodule\", \"update\", \"--checkout\", \"--init\", \"--recursive\", \"--force\")\n\n    return location\n\n\ndef valid_version(version_: str) -> bool:\n    \"\"\"Tell if a string is a valid [PEP 440][] version specifier.\n\n    [PEP 440]: https://peps.python.org/pep-0440/\n    \"\"\"\n    try:\n        version.parse(version_)\n    except InvalidVersion:\n        return False\n    return True",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2789,
+        "completion_tokens": 50,
+        "cached_tokens": 2112,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 2839
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "826f0b9c",
+        "pi_parent_id": "eac92896",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-190f3b4f-6077-45be-8fb5-241e7d396323",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T03:23:20.730Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I can see the `clone` function in `_vcs.py`. It creates a temp directory with `mkdtemp(prefix=f\"{__name__}.clone.\")` and returns the location. However, there's no cleanup mechanism shown here - the caller is responsible for cleaning up.\n\nLet me look at how this `clone` function is used in the template and main code to understand the flow better.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-b2b4817f-a0d2-4431-8230-dd5bd1fe85fb",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -r \"from.*_vcs import clone\\|_vcs.clone\\|vcs.clone\" /testbed --include=\"*.py\" | head -30"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-b2b4817f-a0d2-4431-8230-dd5bd1fe85fb",
+            "content": "/testbed/copier/_template.py:from ._vcs import clone, get_git, get_latest_tag, get_repo",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4985,
+        "completion_tokens": 141,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 82,
+          "pi_total_tokens": 5126
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d80209ad",
+        "pi_parent_id": "f6fefc54",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-91d6673c-93d8-43e4-a250-d1c136dd4dcd",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T03:23:22.600Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me see how clone is used in _template.py.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-78a966c6-226f-44ae-8ae4-6d6510534640",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"clone\" /testbed/copier/_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-78a966c6-226f-44ae-8ae4-6d6510534640",
+            "content": "28:from ._vcs import clone, get_git, get_latest_tag, get_repo\n225:        if temp_clone := self._temp_clone():\n228:                    temp_clone,\n234:                    temp_clone,\n239:    def _temp_clone(self) -> Path | None:\n240:        \"\"\"Get the path to the temporary clone of the template.\n242:        If the template hasn't yet been cloned, or if it was a local template,\n243:        then there's no temporary clone and this will return `None`.\n250:        if (clone_path := self.local_abspath) != original_path:\n251:            return clone_path\n566:        This may clone it if `url` points to a VCS-tracked template.\n572:                clone(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5172,
+        "completion_tokens": 51,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 5223
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c97f4c79",
+        "pi_parent_id": "4cb8f310",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-8849251c-ad72-43a3-8396-f2e152421f47",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T03:23:23.877Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the relevant sections in _template.py to understand how the clone is used and where cleanup might be missing.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-47daef95-5fa1-4e5f-b1f2-e5e1f17612b5",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_template.py",
+            "offset": 220,
+            "limit": 80
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-47daef95-5fa1-4e5f-b1f2-e5e1f17612b5",
+            "content": "url: str\n    ref: str | None = None\n    use_prereleases: bool = False\n\n    def _cleanup(self) -> None:\n        if temp_clone := self._temp_clone():\n            if sys.version_info >= (3, 12):\n                rmtree(\n                    temp_clone,\n                    ignore_errors=False,\n                    onexc=handle_remove_readonly,\n                )\n            else:\n                rmtree(\n                    temp_clone,\n                    ignore_errors=False,\n                    onerror=handle_remove_readonly,\n                )\n\n    def _temp_clone(self) -> Path | None:\n        \"\"\"Get the path to the temporary clone of the template.\n\n        If the template hasn't yet been cloned, or if it was a local template,\n        then there's no temporary clone and this will return `None`.\n        \"\"\"\n        if \"local_abspath\" not in self.__dict__:\n            return None\n        original_path = Path(self.url).expanduser()\n        with suppress(OSError):  # triggered for URLs on Windows\n            original_path = original_path.resolve()\n        if (clone_path := self.local_abspath) != original_path:\n            return clone_path\n        return None\n\n    @cached_property\n    def _raw_config(self) -> AnyByStrDict:\n        \"\"\"Get template configuration, raw.\n\n        It reads [the `copier.yml` file][the-copieryml-file].\n        \"\"\"\n        conf_paths = [\n            p\n            for p in self.local_abspath.glob(\"copier.*\")\n            if p.is_file() and re.match(r\"\\.ya?ml\", p.suffix, re.I)\n        ]\n        if len(conf_paths) > 1:\n            raise MultipleConfigFilesError(conf_paths)\n        elif len(conf_paths) == 1:\n            return load_template_config(conf_paths[0])\n        return {}\n\n    @cached_property\n    def answers_relpath(self) -> Path:\n        \"\"\"Get the answers file relative path, as specified in the template.\n\n        If not specified, returns the default `.copier-answers.yml`.\n\n        See [answers_file][].\n        \"\"\"\n        result = Path(self.config_data.get(\"answers_file\", \".copier-answers.yml\"))\n        assert not result.is_absolute()\n        return result\n\n    @cached_property\n    def commit(self) -> str | None:\n        \"\"\"If the template is VCS-tracked, get its commit description.\"\"\"\n        if self.vcs == \"git\":\n            with local.cwd(self.local_abspath):\n                return get_git()(\"describe\", \"--tags\", \"--always\").strip()\n        return None\n\n    @cached_property\n    def commit_hash(self) -> str | None:\n        \"\"\"If the template is VCS-tracked, get its commit full hash.\"\"\"\n        if self.vcs == \"git\":\n            return get_git()(\"-C\", self.local_abspath, \"rev-parse\", \"HEAD\").strip()\n        return None\n\n    @cached_property\n    def config_data(self) -> AnyByStrDict:\n\n[368 more lines in file. Use offset=300 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5430,
+        "completion_tokens": 81,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 5511
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "d5c68874",
+        "pi_parent_id": "8eb52778",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-e808f733-e421-4494-a00f-cb542e71cded",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T03:23:26.330Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "I see there's a `_cleanup` method that cleans up the temp clone. Let me look at where this is called and also see the full picture of how templates are updated.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-c6b1caeb-73d7-4a6c-a7cb-6703cee3edca",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"_cleanup\\|_temp_clone\" /testbed/copier/_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-c6b1caeb-73d7-4a6c-a7cb-6703cee3edca",
+            "content": "224:    def _cleanup(self) -> None:\n225:        if temp_clone := self._temp_clone():\n239:    def _temp_clone(self) -> Path | None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6187,
+        "completion_tokens": 83,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 38,
+          "pi_total_tokens": 6270
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a1ef285d",
+        "pi_parent_id": "cbc8392d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-8b9234f6-8fcb-4e25-8f3c-b34fdd85b8c0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T03:23:27.735Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "So `_cleanup` only cleans up `self.local_abspath` (the local template path), not the VCS clone temp directory. Let me see where `_cleanup` is called from.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2a9d8bc6-acd6-47ab-897d-7478c82df4a3",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -rn \"_cleanup\" /testbed --include=\"*.py\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2a9d8bc6-acd6-47ab-897d-7478c82df4a3",
+            "content": "/testbed/copier/_main.py:256:    _cleanup_hooks: list[Callable[[], None]] = field(default_factory=list, init=False)\n/testbed/copier/_main.py:281:                self._cleanup()\n/testbed/copier/_main.py:284:        self._cleanup()\n/testbed/copier/_main.py:286:    def _cleanup(self) -> None:\n/testbed/copier/_main.py:288:        for method in self._cleanup_hooks:\n/testbed/copier/_main.py:1193:        self._cleanup_hooks.append(result._cleanup)\n/testbed/copier/_main.py:1205:        self._cleanup_hooks.append(result._cleanup)\n/testbed/copier/_subproject.py:37:    _cleanup_hooks: list[Callable[[], None]] = field(default_factory=list, init=False)\n/testbed/copier/_subproject.py:51:    def _cleanup(self) -> None:\n/testbed/copier/_subproject.py:53:        for method in self._cleanup_hooks:\n/testbed/copier/_subproject.py:80:            self._cleanup_hooks.append(result._cleanup)\n/testbed/copier/_template.py:224:    def _cleanup(self) -> None:\n/testbed/tests/test_cleanup.py:9:def test_cleanup(tmp_path: Path) -> None:\n/testbed/tests/test_cleanup.py:13:        copier.run_copy(\"./tests/demo_cleanup\", dst, quiet=True, unsafe=True)\n/testbed/tests/test_cleanup.py:17:def test_do_not_cleanup(tmp_path: Path) -> None:\n/testbed/tests/test_cleanup.py:22:            \"./tests/demo_cleanup\", dst, quiet=True, unsafe=True, cleanup_on_error=False\n/testbed/tests/test_cleanup.py:27:def test_no_cleanup_when_folder_existed(tmp_path: Path) -> None:\n/testbed/tests/test_cleanup.py:33:            \"./tests/demo_cleanup\",\n/testbed/tests/test_cleanup.py:43:def test_no_cleanup_when_template_in_parent_folder(tmp_path: Path) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6333,
+        "completion_tokens": 82,
+        "cached_tokens": 4224,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 43,
+          "pi_total_tokens": 6415
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3d701ec5",
+        "pi_parent_id": "5dd7fa33",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-e1867390-d093-493c-99e4-253f770d063e",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T03:23:29.049Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the _main.py to understand how cleanup is done and where the issue might be.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8fdd01fc-2082-46c9-b8b6-3d3c575c7591",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 270,
+            "limit": 40
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8fdd01fc-2082-46c9-b8b6-3d3c575c7591",
+            "content": "def __exit__(\n        self,\n        type: type[BaseException] | None,\n        value: BaseException | None,\n        traceback: TracebackType | None,\n    ) -> None:\n        \"\"\"Clean up garbage files after worker usage ends.\"\"\"\n        if value is not None:\n            # exception was raised from code inside context manager:\n            # try to clean up, ignoring any exception, then re-raise\n            with suppress(Exception):\n                self._cleanup()\n            raise value\n        # otherwise clean up and let any exception bubble up\n        self._cleanup()\n\n    def _cleanup(self) -> None:\n        \"\"\"Execute all stored cleanup methods.\"\"\"\n        for method in self._cleanup_hooks:\n            method()\n\n    def _check_unsafe(self, mode: Operation) -> None:\n        \"\"\"Check whether a template uses unsafe features.\"\"\"\n        if self.unsafe or is_trusted_repository(self.settings.trust, self.template.url):\n            return\n        features: set[str] = set()\n        if self.template.jinja_extensions:\n            features.add(\"jinja_extensions\")\n        if self.template.tasks and not self.skip_tasks:\n            features.add(\"tasks\")\n        if mode == \"update\" and self.subproject.template:\n            if self.subproject.template.jinja_extensions:\n                features.add(\"jinja_extensions\")\n            if self.subproject.template.tasks:\n                features.add(\"tasks\")\n            for stage in get_args(Literal[\"before\", \"after\"]):\n                if self.template.migration_tasks(stage, self.subproject.template):\n                    features.add(\"migrations\")\n                    break\n        if features:\n\n[1605 more lines in file. Use offset=310 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6940,
+        "completion_tokens": 77,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 21,
+          "pi_total_tokens": 7017
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3bc551aa",
+        "pi_parent_id": "3ddb7651",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-8b60a065-2db3-451d-9e37-86c9164fc84d",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T03:23:30.272Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me look at where the VCS clone is created and if there's any cleanup happening for it. Let me look at the update flow.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-385dfb5b-476a-4523-8f14-dca8c5ba7a8a",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"clone\\|_vcs\" /testbed/copier/_main.py | head -40"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-385dfb5b-476a-4523-8f14-dca8c5ba7a8a",
+            "content": "71:from ._vcs import get_git\n434:                \"vcs_ref\": lambda: self.resolved_vcs_ref,\n1174:    def resolved_vcs_ref(self) -> str | None:\n1203:        ref = self.resolved_vcs_ref\n1212:        It points to the cloned template local abspath + the rendered subdir, if any.\n1441:                vcs_ref=self.resolved_vcs_ref,",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7389,
+        "completion_tokens": 78,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 30,
+          "pi_total_tokens": 7467
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2fd52ba9",
+        "pi_parent_id": "b1635fed",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-5cbc267b-f3d8-4047-b142-018eb501bd2f",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T03:23:31.516Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me check the update flow. Let me search for where update is handled and where the clone might not be cleaned up.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1605803c-b8e3-4c24-8f82-519c26b53ccf",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def update\\|do_update\\|_update\" /testbed/copier/_main.py | head -20"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1605803c-b8e3-4c24-8f82-519c26b53ccf",
+            "content": "126:    -   [run_update][copier.run_update] to update a subproject.\n1277:    def _print_template_update_info(self, subproject_template: Template) -> None:\n1287:    def run_update(self) -> None:\n1328:        self._print_message(self.template.message_before_update)\n1329:        self._print_template_update_info(self.subproject.template)\n1335:        self._apply_update()\n1336:        self._print_message(self.template.message_after_update)\n1338:    def _apply_update(self) -> None:  # noqa: C901\n1768:def run_update(\n1820:        worker.run_update()\n1824:def get_update_data(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7589,
+        "completion_tokens": 76,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 7665
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "75a2c6d4",
+        "pi_parent_id": "fb861202",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-54a9a88d-b79c-403c-ba8f-8b9461ee6b32",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T03:23:32.832Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the `_apply_update` method to understand the update flow.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-0d202d95-9f09-403c-90b2-1ea432772d67",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1338,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-0d202d95-9f09-403c-90b2-1ea432772d67",
+            "content": "def _apply_update(self) -> None:  # noqa: C901\n        git = get_git()\n        subproject_top = Path(\n            git(\n                \"-C\",\n                self.subproject.local_abspath,\n                \"rev-parse\",\n                \"--show-toplevel\",\n            ).strip()\n        )\n        subproject_subdir = self.subproject.local_abspath.relative_to(subproject_top)\n\n        with (\n            TemporaryDirectory(\n                prefix=f\"{__name__}.old_copy.\",\n            ) as old_copy,\n            TemporaryDirectory(\n                prefix=f\"{__name__}.new_copy.\",\n            ) as new_copy,\n        ):\n            # Copy old template into a temporary destination\n            with replace(\n                self,\n                dst_path=old_copy / subproject_subdir,\n                data=self.subproject.last_answers,\n                defaults=True,\n                quiet=True,\n                src_path=self.subproject.template.url,  # type: ignore[union-attr]\n                vcs_ref=self.subproject.template.commit,  # type: ignore[union-attr]\n                # Exclude also paths listed in the new template version, so they\n                # won't be included in the diff as deleted paths to prevent deletion.\n                # https://github.com/orgs/copier-org/discussions/2345\n                exclude=[*self.template.exclude, *self.exclude],\n            ) as old_worker:\n                old_worker.run_copy()\n            # Run pre-migration tasks\n            with Phase.use(Phase.MIGRATE):\n                self._execute_tasks(\n                    self.template.migration_tasks(\"before\", self.subproject.template)  # type: ignore[arg-type]\n                )\n            # Create a Git tree object from the current (possibly dirty) index\n            # and keep the object reference.\n            with local.cwd(subproject_top):\n                subproject_head = git(\"write-tree\").strip()\n            with local.cwd(old_copy):\n                self._git_initialize_repo()\n                # Configure borrowing Git objects from the real destination.\n                set_git_alternates(subproject_top)\n                # Save a list of files that were intentionally removed in the generated\n                # project to avoid recreating them during the update.\n                # Files listed in `skip_if_exists` should only be skipped if they exist.\n                # They should even be recreated if deleted intentionally.\n                files_removed = git(\n                    \"diff-tree\",\n                    \"-r\",\n                    \"--diff-filter=D\",\n                    \"--name-only\",\n                    \"HEAD\",\n                    subproject_head,\n                ).splitlines()\n                exclude_plus_removed = list(\n                    set(self.exclude).union(\n                        f\"/{escape_git_path(path)}\"\n                        for path in map(normalize_git_path, files_removed)\n                        if not self.match_skip(Path(path))\n                    )\n                )\n            # Clear last answers cache to load possible answers migration, if\n            # skip_answered flag is not set\n            if self.skip_answered is False:\n                self.answers = AnswersMap(external=self._external_data())\n                with suppress(AttributeError):\n                    del self.subproject.last_answers\n            # Do a normal update in final destination\n            with replace(\n                self,\n                # Don't regenerate intentionally deleted paths\n                exclude=exclude_plus_removed,\n                # Files can change due to the historical diff, and those\n                # changes are not detected in this process, so it's better to\n                # say nothing than lie.\n                # TODO\n                quiet=True,\n            ) as current_worker:\n                current_worker.run_copy()\n                self.answers = current_worker.answers\n                self.answers.external = self._external_data()\n            # Render with the same answers in an empty dir to avoid pollution\n            with replace(\n                self,\n                dst_path=new_copy / subproject_subdir,\n                data={\n                    k: v\n                    for k, v in self.answers.combined.items()\n                    if not k.startswith(\"_\")\n                    and k not in self.answers.hidden\n                    and isinstance(k, JSONSerializable)\n                    and isinstance(v, JSONSerializable)\n                },\n                defaults=True,\n\n[477 more lines in file. Use offset=1438 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7854,
+        "completion_tokens": 74,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 16,
+          "pi_total_tokens": 7928
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1c354122",
+        "pi_parent_id": "c6852e3f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-c7b1240a-c8f0-465a-8f17-f5ac478f9ba5",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T03:23:35.142Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "I see that `_apply_update` uses `TemporaryDirectory` with prefixes `{__name__}.old_copy.` and `{__name__}.new_copy.` which should be cleaned up automatically when the context manager exits.\n\nBut the issue is about `/tmp/copier._vcs.clone...` directories not being deleted. Let me look more at the `clone` function usage and see where the VCS clone temp directories are created and not cleaned up.\n\nLet me search for where `clone` is called and see if the returned location is ever cleaned up.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-dda8fd9f-98fc-43ab-827f-fff6407cffc4",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"clone(\" /testbed/copier/_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-dda8fd9f-98fc-43ab-827f-fff6407cffc4",
+            "content": "225:        if temp_clone := self._temp_clone():\n239:    def _temp_clone(self) -> Path | None:\n572:                clone(",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8831,
+        "completion_tokens": 152,
+        "cached_tokens": 6336,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 113,
+          "pi_total_tokens": 8983
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ef51bfd9",
+        "pi_parent_id": "3ee49e85",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-c30dd7df-c8fa-449a-9f88-b895db9ed95e",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T03:23:36.823Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at line 572 and surrounding context to see how clone is used.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-141a81b5-273e-4542-8f01-21a2b9757f9c",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_template.py",
+            "offset": 560,
+            "limit": 40
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-141a81b5-273e-4542-8f01-21a2b9757f9c",
+            "content": "return bool(self.config_data.get(\"preserve_symlinks\", False))\n\n    @cached_property\n    def local_abspath(self) -> Path:\n        \"\"\"Get the absolute path to the template on disk.\n\n        This may clone it if `url` points to a VCS-tracked template.\n        Dirty changes for local VCS-tracked templates will be copied.\n        \"\"\"\n        result = Path(self.url)\n        if self.vcs == \"git\":\n            result = Path(\n                clone(\n                    self.url_expanded,\n                    self.ref or get_latest_tag(self.url_expanded, self.use_prereleases),\n                )\n            )\n        if not result.is_dir():\n            raise ValueError(\"Local template must be a directory.\")\n        with suppress(OSError):\n            result = result.resolve()\n        return result\n\n    @cached_property\n    def git_index_modes(self) -> Mapping[PurePosixPath, int]:\n        \"\"\"Read file modes from the template's git index.\n\n        This returns the mode bits for every tracked file as recorded in\n        git's index, keyed by POSIX path relative to\n        :attr:`local_abspath`. Git always records executable-bit\n        information in the index (as mode ``100755``/``100644``), even\n        on filesystems where the bit can't be represented on disk \u2014 most\n        notably Windows, where ``os.stat().st_mode`` never reports\n        ``S_IXUSR``/``S_IXGRP``/``S_IXOTH`` for regular files.\n\n        Callers that want to know the template's *intended* file mode\n        (as committed by the template author) should consult this\n        mapping before falling back to ``Path.stat().st_mode``.\n\n        Returns an empty mapping when the template is not a git\n\n[68 more lines in file. Use offset=600 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9039,
+        "completion_tokens": 75,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 19,
+          "pi_total_tokens": 9114
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "72b4798d",
+        "pi_parent_id": "12f79e6e",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-fe5e27de-95f9-4614-a9b4-8cea27647359",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T03:23:39.010Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I see the issue! The `local_abspath` property calls `clone()` which creates a temp directory with `mkdtemp(prefix=f\"{__name__}.clone.\")` but there's no cleanup of this directory. The `local_abspath` is used as the template path, and it seems like it's never cleaned up automatically.\n\nLet me check how `local_abspath` is used and if there's any cleanup mechanism.\n\nLooking at the code:\n1. `local_abspath` calls `clone()` which creates a temp directory\n2. The temp directory is returned and used as the template path\n3. There's no cleanup of this temp directory\n\nThe issue is that when `copier update` fails or is interrupted, the temp directories created by `clone()` are not cleaned up.\n\nLet me also check the `_cleanup` method in `Template` class and see if it handles the VCS clone cleanup.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-ce985e15-3c7b-4323-9e7a-63977312789c",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"def _cleanup\\|_cleanup()\" /testbed/copier/_template.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-ce985e15-3c7b-4323-9e7a-63977312789c",
+            "content": "224:    def _cleanup(self) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9537,
+        "completion_tokens": 244,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 198,
+          "pi_total_tokens": 9781
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2adf924e",
+        "pi_parent_id": "fa34fdb6",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-fbcf99cd-7dab-4cf2-8062-e38b608cf2a1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T03:23:40.771Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "So the `_cleanup` method in `Template` class (line 224) only cleans up `self.local_abspath` if it's a temp clone (via `_temp_clone()`), but this doesn't seem to handle the case when `local_abspath` is set via `clone()` directly (as in the `local_abspath` property).\n\nLet me look more carefully at the `_cleanup` method:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-e8b16997-a40e-4139-adf4-21c573392a4c",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_template.py",
+            "offset": 224,
+            "limit": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-e8b16997-a40e-4139-adf4-21c573392a4c",
+            "content": "def _cleanup(self) -> None:\n        if temp_clone := self._temp_clone():\n            if sys.version_info >= (3, 12):\n                rmtree(\n                    temp_clone,\n                    ignore_errors=False,\n                    onexc=handle_remove_readonly,\n                )\n            else:\n                rmtree(\n                    temp_clone,\n                    ignore_errors=False,\n                    onerror=handle_remove_readonly,\n                )\n\n    def _temp_clone(self) -> Path | None:\n        \"\"\"Get the path to the temporary clone of the template.\n\n        If the template hasn't yet been cloned, or if it was a local template,\n        then there's no temporary clone and this will return `None`.\n\n[424 more lines in file. Use offset=244 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9811,
+        "completion_tokens": 151,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 95,
+          "pi_total_tokens": 9962
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5ca9ae40",
+        "pi_parent_id": "77ae98e9",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-d6ce8a0e-e8ea-4e16-bb35-edf9be3529c0",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T03:23:47.635Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "So the `_cleanup` method only cleans up if `_temp_clone()` returns a path. Let me check `_temp_clone()` again:\n\n```python\ndef _temp_clone(self) -> Path | None:\n    \"\"\"Get the path to the temporary clone of the template.\n\n    If the template hasn't yet been cloned, or if it was a local template,\n    then there's no temporary clone and this will return `None`.\n    \"\"\"\n    if \"local_abspath\" not in self.__dict__:\n        return None\n    original_path = Path(self.url).expanduser()\n    with suppress(OSError):  # triggered for URLs on Windows\n        original_path = original_path.resolve()\n    if (clone_path := self.local_abspath) != original_path:\n        return clone_path\n    return None\n```\n\nSo `_temp_clone()` returns `self.local_abspath` only if it's different from the original URL. This would be the case when the template is cloned from VCS.\n\nBut the issue is that even when `_cleanup` is called, it might not clean up the VCS clone directory properly in all cases.\n\nLet me look at where `_cleanup` is called from in the update flow:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-2c1408a6-0528-405f-9d46-675a35d90e3c",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"_cleanup\" /testbed/copier/_main.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-2c1408a6-0528-405f-9d46-675a35d90e3c",
+            "content": "256:    _cleanup_hooks: list[Callable[[], None]] = field(default_factory=list, init=False)\n281:                self._cleanup()\n284:        self._cleanup()\n286:    def _cleanup(self) -> None:\n288:        for method in self._cleanup_hooks:\n1193:        self._cleanup_hooks.append(result._cleanup)\n1205:        self._cleanup_hooks.append(result._cleanup)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10145,
+        "completion_tokens": 299,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 259,
+          "pi_total_tokens": 10444
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5d6198c8",
+        "pi_parent_id": "125a8919",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-373127d9-9534-4893-8fce-c3d0ed6a3cbb",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T03:23:49.144Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at lines 1193 and 1205 to understand when `_cleanup_hooks` are added.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-4c9120d9-54fa-4b24-8f39-e963291c3cf6",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1180,
+            "limit": 40
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-4c9120d9-54fa-4b24-8f39-e963291c3cf6",
+            "content": "if self.vcs_ref is VcsRef.CURRENT:\n            if self.subproject.template is None:\n                raise TypeError(\"Template not found\")\n            return self.subproject.template.ref\n        return self.vcs_ref\n\n    @cached_property\n    def subproject(self) -> Subproject:\n        \"\"\"Get related subproject.\"\"\"\n        result = Subproject(\n            local_abspath=self.dst_path.absolute(),\n            answers_relpath=self.answers_file or Path(\".copier-answers.yml\"),\n        )\n        self._cleanup_hooks.append(result._cleanup)\n        return result\n\n    @cached_property\n    def template(self) -> Template:\n        url = self.src_path\n        if not url:\n            if self.subproject.template is None:\n                raise TypeError(\"Template not found\")\n            url = str(self.subproject.template.url)\n        ref = self.resolved_vcs_ref\n        result = Template(url=url, ref=ref, use_prereleases=self.use_prereleases)\n        self._cleanup_hooks.append(result._cleanup)\n        return result\n\n    @cached_property\n    def template_copy_root(self) -> Path:\n        \"\"\"Absolute path from where to start copying.\n\n        It points to the cloned template local abspath + the rendered subdir, if any.\n        \"\"\"\n        subdir = self._render_string(self.template.subdirectory) or \"\"\n        path = (self.template.local_abspath / subdir).resolve()\n        if not path.is_relative_to(self.template.local_abspath):\n            raise ForbiddenPathError(path=Path(subdir))\n        return path\n\n\n[695 more lines in file. Use offset=1220 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 10572,
+        "completion_tokens": 85,
+        "cached_tokens": 8448,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 28,
+          "pi_total_tokens": 10657
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f9a160eb",
+        "pi_parent_id": "b2c548a8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-62e08888-4379-473d-b1ba-7fd4aed53fe5",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 20,
+      "timestamp": "2026-12-12T03:23:54.223Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I see the issue more clearly. When `template` property is accessed (line 1205), it creates a `Template` object and adds `result._cleanup` to `_cleanup_hooks`. The `Template._cleanup` method (in `_template.py`) only cleans up the temp clone if `_temp_clone()` returns a path.\n\nBut looking at the `local_abspath` property in `Template`:\n```python\n@cached_property\ndef local_abspath(self) -> Path:\n    \"\"\"Get the absolute path to the template on disk.\n\n    This may clone it if `url` points to a VCS-tracked template.\n    Dirty changes for local VCS-tracked templates will be copied.\n    \"\"\"\n    result = Path(self.url)\n    if self.vcs == \"git\":\n        result = Path(\n            clone(\n                self.url_expanded,\n                self.ref or get_latest_tag(self.url_expanded, self.use_prereleases),\n            )\n        )\n    if not result.is_dir():\n        raise ValueError(\"Local template must be a directory.\")\n    with suppress(OSError):\n        result = result.resolve()\n    return result\n```\n\nSo `local_abspath` calls `clone()` which creates a temp directory, but this temp directory is never cleaned up because:\n1. The `Template._cleanup` method only cleans up if `_temp_clone()` returns a path\n2. `_temp_clone()` checks if `local_abspath != original_path`, but since `local_abspath` IS the cloned path, it will return the path\n3. But the cleanup only happens if `_cleanup` is actually called\n\nLet me trace through the flow more carefully to understand when `_cleanup` is called.\n\nLooking at `_main.py` lines 1193 and 1205:\n- `self._cleanup_hooks.append(result._cleanup)` is called when `subproject` and `template` properties are accessed\n\n\n- These are accessed in `run_update()` around line 1335\n\nSo when `_apply_update()` runs, the `Template._cleanup` should be called via the cleanup hooks. But there might be cases where the cleanup doesn't happen properly, especially if the update fails midway.\n\nLet me check the test files to understand the expected behavior better.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-6374d986-cdaa-41aa-9c63-a05a012c4b10",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"clone\\|_cleanup\\|vcs\" /testbed/tests/test_cleanup.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-6374d986-cdaa-41aa-9c63-a05a012c4b10",
+            "content": "9:def test_cleanup(tmp_path: Path) -> None:\n13:        copier.run_copy(\"./tests/demo_cleanup\", dst, quiet=True, unsafe=True)\n17:def test_do_not_cleanup(tmp_path: Path) -> None:\n22:            \"./tests/demo_cleanup\", dst, quiet=True, unsafe=True, cleanup_on_error=False\n27:def test_no_cleanup_when_folder_existed(tmp_path: Path) -> None:\n33:            \"./tests/demo_cleanup\",\n43:def test_no_cleanup_when_template_in_parent_folder(tmp_path: Path) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11029,
+        "completion_tokens": 539,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 494,
+          "pi_total_tokens": 11568
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c0488699",
+        "pi_parent_id": "68346ae8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-0c411423-f3c7-4a1f-9086-9cf5cf70633e",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 21,
+      "timestamp": "2026-12-12T03:23:56.672Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me also check the test_interrupts.py file since the issue mentions killing the process before it finishes.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-4061e9fa-405b-409b-9043-9d1dbd5ed170",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"clone\\|_cleanup\\|vcs\\|interrupt\\|kill\" /testbed/tests/test_interrupts.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-4061e9fa-405b-409b-9043-9d1dbd5ed170",
+            "content": "21:def test_keyboard_interrupt(\n42:def test_multiple_questions_interrupt(tmp_path_factory: pytest.TempPathFactory) -> None:",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11713,
+        "completion_tokens": 73,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22,
+          "pi_total_tokens": 11786
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e78ce0bc",
+        "pi_parent_id": "24bc5ce8",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-655d24f6-ebe4-4976-b539-b10dff3ff9e3",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 22,
+      "timestamp": "2026-12-12T03:23:58.135Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me look at the test_interrupts.py to understand how interrupts are handled.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-3faec4cf-4c51-4574-8b03-5e7401ce6e5d",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/tests/test_interrupts.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-3faec4cf-4c51-4574-8b03-5e7401ce6e5d",
+            "content": "from unittest.mock import Mock, patch\n\nimport pytest\n\nfrom copier._main import Worker\nfrom copier.errors import CopierAnswersInterrupt\n\nfrom .helpers import build_file_tree\n\n\n@pytest.mark.parametrize(\n    \"side_effect\",\n    [\n        # We override the prompt method from questionary to raise this\n        # exception and expect our surrounding machinery to re-raise\n        # it as a CopierAnswersInterrupt.\n        CopierAnswersInterrupt(Mock(), Mock(), Mock()),\n        KeyboardInterrupt,\n    ],\n)\ndef test_keyboard_interrupt(\n    tmp_path_factory: pytest.TempPathFactory, side_effect: KeyboardInterrupt\n) -> None:\n    src, dst = map(tmp_path_factory.mktemp, (\"src\", \"dst\"))\n    build_file_tree(\n        {\n            (src / \"copier.yml\"): (\n                \"\"\"\\\n                question:\n                    type: str\n                \"\"\"\n            ),\n        }\n    )\n    worker = Worker(str(src), dst, defaults=False)\n\n    with patch(\"copier._main.unsafe_prompt\", side_effect=side_effect):\n        with pytest.raises(KeyboardInterrupt):\n            worker.run_copy()\n\n\ndef test_multiple_questions_interrupt(tmp_path_factory: pytest.TempPathFactory) -> None:\n    src, dst = map(tmp_path_factory.mktemp, (\"src\", \"dst\"))\n    build_file_tree(\n        {\n            (src / \"copier.yml\"): (\n                \"\"\"\\\n                question1:\n                    type: str\n                question2:\n                    type: str\n                question3:\n                    type: str\n                \"\"\"\n            ),\n        }\n    )\n    worker = Worker(str(src), dst, defaults=False)\n\n    with patch(\n        \"copier._main.unsafe_prompt\",\n        side_effect=[\n            {\"question1\": \"foobar\"},\n            {\"question2\": \"yosemite\"},\n            KeyboardInterrupt,\n        ],\n    ):\n        with pytest.raises(CopierAnswersInterrupt) as err:\n            worker.run_copy()\n        assert err.value.answers.user == {\n            \"question1\": \"foobar\",\n            \"question2\": \"yosemite\",\n        }\n        assert err.value.template == worker.template",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11836,
+        "completion_tokens": 50,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 11886
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6618047c",
+        "pi_parent_id": "5f28f0db",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-81121172-52d1-40bf-870d-2300e16eeaca",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 23,
+      "timestamp": "2026-12-12T03:24:01.516Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now let me understand the issue better. The problem is:\n\n1. When `copier update` runs and clones a VCS template, it creates a temp directory using `mkdtemp(prefix=f\"{__name__}.clone.\")` in the `clone()` function in `_vcs.py`\n2. This temp directory is stored in `Template.local_abspath`\n3. When the process is killed/interrupted, the temp directory is not cleaned up\n4. Over multiple runs in CI, these directories accumulate and fill up the disk\n\nThe fix should ensure that:\n1. The VCS clone temp directories are cleaned up properly\n2. There might be an option to leave them for investigation if needed\n\nLet me look at what happens when `_cleanup` is called and see if we need to modify the `_cleanup` method in `Template` class to also clean up the VCS clone directory.\n\nLooking at the code flow:\n1. `Template.local_abspath` calls `clone()` which creates a temp dir\n2. `Template._cleanup` calls `_temp_clone()` which returns `local_abspath` if it differs from the original URL\n3. `Template._cleanup` then removes that directory\n\nBut wait - the issue is that `_cleanup` might not be called in all cases, especially when the process is killed.\n\nLet me also check if there's a way to add an option to preserve the clone directory for debugging.\n\nLet me first understand the full picture by looking at the `run_update` flow more carefully.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-79db8059-c047-4c6d-a406-6b310ead6657",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 1768,
+            "limit": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-79db8059-c047-4c6d-a406-6b310ead6657",
+            "content": "def run_update(\n    dst_path: Path | str = \".\",\n    data: dict[str, Any] | None = None,\n    *,\n    answers_file: Path | str | None = None,\n    vcs_ref: str | VcsRef | None = None,\n    settings: Settings | SettingsModel | None = None,\n    exclude: Sequence[str] = (),\n    use_prereleases: bool = False,\n    skip_if_exists: Sequence[str] = (),\n    cleanup_on_error: bool = True,\n    defaults: bool = False,\n    user_defaults: dict[str, Any] | None = None,\n    overwrite: bool = False,\n    pretend: bool = False,\n    quiet: bool = False,\n    conflict: Literal[\"inline\", \"rej\"] = \"inline\",\n    context_lines: PositiveInt = 3,\n    unsafe: bool = False,\n    skip_answered: bool = False,\n    skip_tasks: bool = False,\n) -> Worker:\n    \"\"\"Update a subproject, from its template.\"\"\"\n    with Worker(\n        dst_path=Path(dst_path),\n        data=data or {},\n        answers_file=(\n            RelativePath(answers_file)\n            if isinstance(answers_file, str)\n            else answers_file\n        ),\n        vcs_ref=vcs_ref,\n        settings=(\n            SettingsModel(defaults=settings.defaults, trust=settings.trust)\n            if isinstance(settings, Settings)\n            else (settings or SettingsModel.from_file())\n        ),\n        exclude=exclude,\n        use_prereleases=use_prereleases,\n        skip_if_exists=skip_if_exists,\n        cleanup_on_error=cleanup_on_error,\n        defaults=defaults,\n        user_defaults=user_defaults or {},\n        overwrite=overwrite,\n        pretend=pretend,\n        quiet=quiet,\n        conflict=conflict,\n        context_lines=context_lines,\n        unsafe=unsafe,\n        skip_answered=skip_answered,\n        skip_tasks=skip_tasks,\n    ) as worker:\n        worker.run_update()\n    return worker\n\n\ndef get_update_data(\n    dst_path: Path | str = \".\",\n    answers_file: Path | str | None = None,\n    use_prereleases: bool = False,\n\n[87 more lines in file. Use offset=1828 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12351,
+        "completion_tokens": 379,
+        "cached_tokens": 10560,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 322,
+          "pi_total_tokens": 12730
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0d5fa133",
+        "pi_parent_id": "0412a62f",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-c1864937-012a-4e7e-b767-d24d97e16e49",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 24,
+      "timestamp": "2026-12-12T03:24:03.349Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I understand the issue better. The `cleanup_on_error` parameter exists but it's about whether to clean up on error during `run_copy`, not about cleaning up the VCS clone directories.\n\nLet me look at the Worker class `_cleanup` method and how it's called:",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-a2dabdb9-4d92-4df4-8a6e-d84f1a2695a5",
+          "function_name": "read",
+          "arguments": {
+            "path": "/testbed/copier/_main.py",
+            "offset": 276,
+            "limit": 20
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-a2dabdb9-4d92-4df4-8a6e-d84f1a2695a5",
+            "content": "\"\"\"Clean up garbage files after worker usage ends.\"\"\"\n        if value is not None:\n            # exception was raised from code inside context manager:\n            # try to clean up, ignoring any exception, then re-raise\n            with suppress(Exception):\n                self._cleanup()\n            raise value\n        # otherwise clean up and let any exception bubble up\n        self._cleanup()\n\n    def _cleanup(self) -> None:\n        \"\"\"Execute all stored cleanup methods.\"\"\"\n        for method in self._cleanup_hooks:\n            method()\n\n    def _check_unsafe(self, mode: Operation) -> None:\n        \"\"\"Check whether a template uses unsafe features.\"\"\"\n        if self.unsafe or is_trusted_repository(self.settings.trust, self.template.url):\n            return\n        features: set[str] = set()\n\n[1619 more lines in file. Use offset=296 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13223,
+        "completion_tokens": 115,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 59,
+          "pi_total_tokens": 13338
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "799eb7c6",
+        "pi_parent_id": "4c59abe0",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-de55c219-19f3-42ae-b101-4fcabe32021a",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 25,
+      "timestamp": "2026-12-12T03:24:10.249Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Now I understand the cleanup flow:\n\n1. When `Worker` context manager exits (`__exit__`), it calls `self._cleanup()`\n2. `_cleanup()` executes all `_cleanup_hooks`\n3. The `_cleanup_hooks` include `result._cleanup` from both `subproject` and `template` properties\n\nThe issue is that `Template._cleanup` (in `_template.py`) only cleans up if `_temp_clone()` returns a path, which it does when the template is VCS-tracked. But there might be edge cases where it doesn't work properly.\n\nLet me verify the issue by looking more closely at the `_cleanup` method in `Template`:\n\n```python\ndef _cleanup(self) -> None:\n    if temp_clone := self._temp_clone():\n        if sys.version_info >= (3, 12):\n            rmtree(\n                temp_clone,\n                ignore_errors=False,\n                onexc=handle_remove_readonly,\n            )\n        else:\n            rmtree(\n                temp_clone,\n                ignore_errors=False,\n                onerror=handle_remove_readonly,\n            )\n```\n\nAnd `_temp_clone`:\n```python\ndef _temp_clone(self) -> Path | None:\n    if \"local_abspath\" not in self.__dict__:\n        return None\n    original_path = Path(self.url).expanduser()\n    with suppress(OSError):\n        original_path = original_path.resolve()\n    if (clone_path := self.local_abspath) != original_path:\n        return clone_path\n    return None\n```\n\nSo `_temp_clone()` returns `self.local_abspath` if it differs from the original URL. This should work for VCS-tracked templates.\n\nBut wait - there's a subtle issue. The `local_abspath` is a `@cached_property` that calls `clone()` which creates a temp directory. But if the template URL is a local path (not VCS), then `local_abspath` might not differ from the original path, and `_temp_clone()` would return `None`.\n\n\nI need to trace through what happens when a local template is used versus a VCS template to see where the cleanup logic might fail.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-d504cb01-d35a-42da-ac61-6089160f7a5a",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python3 -c \"\nfrom copier._template import Template\nimport tempfile, os\n\n# Test with a local template\nwith tempfile.TemporaryDirectory() as tmp:\n    # Create a minimal template\n    os.makedirs(tmp / 'copier.yml', exist_ok=True)\n    t = Template(url=tmp, ref='HEAD')\n    print('local_abspath:', t.local_abspath)\n    print('url:', t.url)\n    print('local_abspath is dir?', t.local_abspath.is_dir())\n    print('_temp_clone:', t._temp_clone())\n    print('cleanup called...')\n    t._cleanup()\n    print('after cleanup, exists:', t.local_abspath.exists() if hasattr(t.local_abspath, 'exists') else 'N/A')\n\"\n"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-d504cb01-d35a-42da-ac61-6089160f7a5a",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\n  File \"/testbed/copier/__init__.py\", line 9, in <module>\n    from . import _main\n  File \"/testbed/copier/_main.py\", line 33, in <module>\n    from jinja2.loaders import FileSystemLoader\nModuleNotFoundError: No module named 'jinja2'\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 13541,
+        "completion_tokens": 677,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 471,
+          "pi_total_tokens": 14218
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3c6ab7d9",
+        "pi_parent_id": "56ceba54",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-42c6a3d2-863a-4401-ab0e-4d471a9d8353",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 26,
+      "timestamp": "2026-12-12T03:24:12.800Z",
+      "source": "agent",
+      "model_name": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "message": "",
+      "reasoning_content": "Let me install the dependencies first or use a different approach.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-8d6f919a-b673-4e59-9b9a-ba8317c528ba",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && pip install -e . -q 2>&1 | tail -5"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-8d6f919a-b673-4e59-9b9a-ba8317c528ba",
+            "content": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14336,
+        "completion_tokens": 56,
+        "cached_tokens": 12672,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12,
+          "pi_total_tokens": 14392
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e8cb3503",
+        "pi_parent_id": "94f4f45d",
+        "provider": "nvidia",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-85579b37-62e1-4e77-9167-100122c450e6",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 210828,
+    "total_completion_tokens": 3911,
+    "total_cached_tokens": 173184,
+    "total_steps": 26,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 2542,
+      "pi_total_tokens": 214739
+    }
+  }
+}
