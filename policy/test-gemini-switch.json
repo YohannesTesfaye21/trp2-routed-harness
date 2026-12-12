@@ -1,0 +1,58 @@
+{
+  "policy_version": "test-gemini-switch",
+  "about": "TEST ONLY: both tiers on Google so the setModel test costs no OpenRouter quota. Not used for held-out runs. Kept as the evidence policy for the setModel test (policy 1.0.0 semantics).",
+  "prices_checked": "2026-12-12, OpenRouter /api/v1/models listing (US$ per 1M tokens). Actual spend is $0 (free tiers); these are reference prices.",
+  "models": {
+    "cheap": {
+      "provider": "google",
+      "id": "gemini-3.8-flash",
+      "reference_listing": "google/gemini-3.8-flash",
+      "tier": 1,
+      "effort": "low",
+      "price_input": 0.825,
+      "price_output": 4.125,
+      "price_cache_read": 0.083,
+      "cache_ttl_seconds": 300
+    },
+    "strong": {
+      "provider": "google",
+      "id": "gemini-4-hydrogen",
+      "reference_listing": "google/gemini-4-hydrogen",
+      "tier": 2,
+      "effort": "medium",
+      "price_input": 1.5,
+      "price_output": 7.5,
+      "price_cache_read": 0.075,
+      "cache_ttl_seconds": 300
+    }
+  },
+  "start_on": "cheap",
+  "cost_ceiling_usd_per_task": 0.5,
+  "latency_target_seconds_per_call": 60,
+  "minimum_tier_for_paths": [
+    {
+      "path_contains": "payments/",
+      "minimum": "strong"
+    },
+    {
+      "path_contains": "auth/",
+      "minimum": "strong"
+    }
+  ],
+  "step_up_signals": {
+    "failed_command": true,
+    "failing_tests": true,
+    "same_file_edited_times": 3,
+    "turns_without_progress": 4
+  },
+  "step_down": {
+    "calm_turns_required": 3,
+    "only_if_switch_premium_below_savings": true,
+    "savings_horizon_turns": 3
+  },
+  "no_switch": {
+    "minimum_turns_between_switches": 2,
+    "maximum_switches_per_task": 8
+  },
+  "engine": "rules"
+}

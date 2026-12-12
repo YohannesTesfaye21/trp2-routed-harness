@@ -1,0 +1,1 @@
+Warning: models.json error: Provider "google": Provider google: must specify "baseUrl", "headers", "compat", "modelOverrides", or "models".

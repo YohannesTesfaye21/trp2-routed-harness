@@ -1,0 +1,10 @@
+{
+  "name": "trp2-routed-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi extension that routes each LLM call and sub-task to a model and reasoning effort, under a separate policy file.",
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0"
+  }
+}
