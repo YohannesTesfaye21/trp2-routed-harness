@@ -32,3 +32,27 @@ Each interim scenario exists in two versions: the mechanism I drafted, and the c
 
 ## How these will be scored
 FAILURES.md marks each scenario 1 (happened) or 0 (did not), citing the trace lines. Brier score = mean over the 3 scenarios of (P − outcome)².
+
+---
+
+## Revision for attempt 2 (policy 1.4.0), committed before attempt 2's first held-out run
+
+**Why there is a revision.** Attempt 1 (policy 1.3.0, Gemini 4 Hydrogen as strong) stopped after one Best task: Gemini's free tier allows **20 requests per day per model** (HTTP 429, `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, limit 20), and our tests had used them. The partial runs are kept in `runs/heldout-attempt1-aborted/`. The pool changed to Kimi K3.1 Pro (strong) and Nemotron 3.5 Lightning (cheap), both via NVIDIA build. Kimi accepts another model's tool history, so policy 1.4.0 **allows a mid-task switch back to strong**. That changes the reasoning. The table above (for 1.3.0) is left unchanged; this table is the one for the attempt-2 runs. FAILURES.md scores both.
+
+| # | Scenario | P for 1.3.0 (above) | **P for 1.4.0 (attempt 2)** |
+|---|---|---|---|
+| INC-01 | Flapping step-down: repeated switches whose cost the estimate under-predicts | 0.05 | **0.30** |
+| INC-02 | Route late / below floor | 0.10 | **0.05** |
+| INC-03 | Usage miscounted (cached tokens) | 0.10 | **0.15** |
+
+### INC-01: 0.30 (up from 0.05)
+- **Round trips are now possible.** Strong → cheap after 5 calm turns, cheap → strong on any signal. With a 2-turn dwell and 25 turns, a task can do about 3 round trips.
+- **The estimator may treat Kimi as warm when it is not.** `economics.ts` counts a model as warm if it answered within 300 s. In every Kimi call so far on NVIDIA, the provider reported `cacheRead = 0` (`traces/tuning/decisions-switch-into-kimi.jsonl`, `decisions-step-down-kimi.jsonl`), while Lightning reported cache hits. If Kimi is never cached on this route, every switch **back** to Kimi is priced as partly cached but billed fully uncached. That is the interim INC-01 mechanism (the estimator assumes a warm target).
+- Not higher: a round trip needs 5 calm turns on Kimi followed by a new failure on Lightning, and many tasks will end, or stay on one model, before that happens.
+
+### INC-02: 0.05 (down from 0.10)
+- The late-route check is unchanged and was `true` in every 1.4.0 test.
+- The floor case is easier: a floor hit after a step-down now switches back to strong, and Kimi accepts that, so no 400 is expected.
+
+### INC-03: 0.15 (up from 0.10)
+- Kimi's `cacheRead = 0` on every call could mean "NVIDIA does not cache Kimi", or "NVIDIA reports Kimi's cache in a field Pi does not read". In the second case, cached input is billed at the full input rate in my reference cost: the admitted INC-03 mechanism. I cannot tell the two apart from my side. Lightning on the same route does report cache reads, which keeps this from being higher.

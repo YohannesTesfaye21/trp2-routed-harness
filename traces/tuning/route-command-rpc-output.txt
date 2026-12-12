@@ -1,0 +1,13 @@
+NOTIFY >>>
+copper-route (rules engine, policy test-step-down) on cheap.
+Reference spend so far: $0.0000 of $0.5 ceiling; 1 switch(es).
+turn 1: switched strong -> cheap [step_down] 1 calm turns on the strong model; premium $0 < savings $0. Next call estimate: stay $0 vs switch $0 (estimate).
+<<<
+NOTIFY >>>
+copper-route OFF: pinned to cheap (nvidia/nvidia/nemotron-3-ultra-550b-a55b)
+<<<
+NOTIFY >>>
+copper-route (rules engine, policy test-step-down) on cheap [PINNED].
+Reference spend so far: $0.0000 of $0.5 ceiling; 1 switch(es).
+turn 1: switched strong -> cheap [step_down] 1 calm turns on the strong model; premium $0 < savings $0. Next call estimate: stay $0 vs switch $0 (estimate).
+<<<

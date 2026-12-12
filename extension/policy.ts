@@ -87,7 +87,17 @@ export function decide(p: Policy, d: DecisionInput): Decision {
 
   // 4. Step-up.
   if (wantsUp) {
-    // 4a. Provider constraint: no mid-task switch INTO strong. Step up by effort on the current model instead.
+    // 4a. cheap -> strong model switch, when the provider allows re-entering strong mid-task.
+    //     The no-switch rules (dwell, max switches) still apply; if they block, raise effort instead.
+    if (cur === "cheap" && !p.provider_constraints.no_mid_task_switch_into_strong) {
+      const blocked =
+        d.turnsSinceSwitch < p.no_switch.minimum_turns_between_switches ? "no_switch_min_dwell" :
+        d.switchesSoFar >= p.no_switch.maximum_switches_per_task ? "no_switch_max_switches" : null;
+      if (!blocked) return { tier: "strong", steppedUp: false, rule: "step_up", explanation: d.suggestion.reason };
+      if (!d.steppedUp) return same("step_up_effort", `${d.suggestion.reason}; switch blocked by ${blocked}, raising cheap to ${p.models.cheap.effort_stepped_up} effort`, true);
+      return same(blocked, `${d.suggestion.reason}; switch blocked by ${blocked} and cheap already at raised effort`);
+    }
+    // 4b. Provider constraint: no mid-task switch INTO strong. Step up by effort on the current model instead.
     if (cur === "cheap" && p.provider_constraints.no_mid_task_switch_into_strong) {
       if (d.steppedUp) return same("step_up_effort_already_max", `${d.suggestion.reason}; cheap is already at ${p.models.cheap.effort_stepped_up} effort and strong cannot be re-entered mid-task (provider constraint); hard parts can go to a strong sub-task`);
       return same("step_up_effort", `${d.suggestion.reason}; raising cheap to ${p.models.cheap.effort_stepped_up} effort (strong cannot be re-entered mid-task: provider constraint)`, true);

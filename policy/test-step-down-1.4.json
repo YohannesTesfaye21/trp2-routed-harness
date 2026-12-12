@@ -1,0 +1,65 @@
+{
+  "policy_version": "test-step-down-1.4",
+  "about": "TEST ONLY: policy 1.4.0 with step-down after 1 calm turn.",
+  "prices_checked": "2026-12-12, OpenRouter /api/v1/models listing (US$ per 1M tokens). Both models are served free via NVIDIA build (build.nvidia.com); actual spend is $0. These are reference prices.",
+  "models": {
+    "cheap": {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reference_listing": "nvidia/nemotron-3.5-lightning (OpenRouter)",
+      "tier": 1,
+      "effort": "low",
+      "price_input": 0.05,
+      "price_output": 0.16,
+      "price_cache_read": 0.01,
+      "cache_ttl_seconds": 300,
+      "effort_stepped_up": "high"
+    },
+    "strong": {
+      "provider": "nvidia",
+      "id": "moonshotai/kimi-k3.1-pro",
+      "reference_listing": "moonshotai/kimi-k3.1-pro (OpenRouter)",
+      "tier": 2,
+      "effort": "medium",
+      "price_input": 0.253,
+      "price_output": 8.1,
+      "price_cache_read": 0.18,
+      "cache_ttl_seconds": 300,
+      "effort_stepped_up": "high"
+    }
+  },
+  "start_on": "strong",
+  "cost_ceiling_usd_per_task": 0.5,
+  "latency_target_seconds_per_call": 60,
+  "minimum_tier_for_paths": [
+    {
+      "path_contains": "payments/",
+      "minimum": "strong"
+    },
+    {
+      "path_contains": "auth/",
+      "minimum": "strong"
+    }
+  ],
+  "step_up_signals": {
+    "failed_command": true,
+    "failing_tests": true,
+    "same_file_edited_times": 3,
+    "turns_without_progress": 4
+  },
+  "step_down": {
+    "calm_turns_required": 1,
+    "only_if_switch_premium_below_savings": false,
+    "savings_horizon_turns": 3,
+    "blocked_after_touching_floor_paths": true
+  },
+  "no_switch": {
+    "minimum_turns_between_switches": 0,
+    "maximum_switches_per_task": 8
+  },
+  "provider_constraints": {
+    "no_mid_task_switch_into_strong": true,
+    "why": "Gemini 4 Hydrogen rejects a mid-task request whose earlier tool calls came from another model (HTTP 400 'missing thought_signature'; Pi strips other models' signatures). Seen in traces/tuning/decisions-req9-switch-test.jsonl. So once a task has stepped down to cheap, stepping up means raising cheap's effort or using a fresh-context sub-task on strong. Exception: a path floor always requests strong."
+  },
+  "engine": "rules"
+}

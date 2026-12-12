@@ -6,5 +6,19 @@
   "description": "Pi extension that routes each LLM call and sub-task to a model and reasoning effort, under a separate policy file.",
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "1.10.0"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "model-routing"
+  ],
+  "pi": {
+    "extensions": [
+      "./extension/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test tests/policy.test.ts",
+    "results": "python3 scripts/make_results.py"
   }
 }
